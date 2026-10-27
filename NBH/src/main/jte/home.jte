@@ -63,7 +63,7 @@
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
-                                        <form action="/registration/logout" method="post">
+                                        <form action="/registration/logout" method="post" id="logoutForm">
                                             ${csrfHiddenInput}
                                             <button type="submit" class="btn btn-danger bi bi-box-arrow-left"> Abmelden</button>
                                         </form>
