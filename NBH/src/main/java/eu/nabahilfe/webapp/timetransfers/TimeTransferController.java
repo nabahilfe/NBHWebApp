@@ -255,6 +255,13 @@ public class TimeTransferController {
             model.addAttribute("errorMessage", "Ungültige Eingabedaten. Bitte alle Pflichtfelder korrekt ausfüllen.");
             return selfFlow ? "timetransfers/self-timetransfer" : "timetransfers/create-timetransfer";
         }
+        
+        // validate that service date is not in the future
+        if (dateOfService.isAfter(LocalDate.now())) {
+            model.addAttribute("ttf", ttf);
+            model.addAttribute("errorMessage", "Das Buchungsdatum darf nicht in der Zukunft liegen.");
+            return selfFlow ? "timetransfers/self-timetransfer" : "timetransfers/create-timetransfer";
+        }
 
         // IDOR protection: self flow may only transfer from currently authenticated member.
         if (selfFlow && !securityUtils.isAuthenticatedAndMatches(userFromId)) {
