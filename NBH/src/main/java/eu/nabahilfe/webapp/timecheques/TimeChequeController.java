@@ -331,8 +331,8 @@ public class TimeChequeController {
         // Business Rule: TimeCheques can only be purchased if Member has less than 5
         // accumulated hours,
         if (member.getAccumulatedHours() != null
-                && member.getAccumulatedHours() >= NbhConst.MIN_HOURS_FOR_TIME_CHEQUE) {
-            return "Zeitschecks können erst bei weniger als 5 Stunden Zeitguthaben erworben werden." +
+                && member.getAccumulatedHours() > NbhConst.MIN_HOURS_FOR_TIME_CHEQUE) {
+            return "Zeitschecks können erst bei weniger als 6 Stunden Zeitguthaben erworben werden." +
                     " Aktuelles Zeitguthaben: " + member.getAccumulatedHours() + " Stunden.";
         }
         // Business Rule: Self-purchase of TimeCheques is only allowed if
