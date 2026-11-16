@@ -211,7 +211,6 @@
                                     <li><a class="dropdown-item" href="/accountings/show-accountings">Umsätze</a></li>
                                 </ul>
 
-
                             </li>
                         @endif
 
@@ -227,7 +226,7 @@
 
                             <ul class="dropdown-menu">
                                 <!-- Foto- und Dokumenten-Galerien -->
-                                <li><a class="dropdown-item" href="/gallery/user-list">Fotos</a></li>
+                                <li><a class="dropdown-item" href="/gallery/user-list">Fotos & Bilder</a></li>
                                 <li><a class="dropdown-item" href="/library/user-list">Dokumente</a></li>
                                 <li><a class="dropdown-item" href="/charts/timecheques/distribution">Statistik Zeitschecks</a></li>
                             </ul>

@@ -14,15 +14,20 @@ gg:
         development-mode: false
         use-precompiled-templates: true
 
+
+## im pom.xml die nbh version anpassen (Zeile 14)
+- wird in der Fußzeile angezeigt
+
+
 ## Lokal bauen und testen
 
-- open terminal at NBH directory and run command
+- open terminal at NBH directory and run command, then test localhost:8080 in browser
 
-./mvnw clean package
+./mvnw clean verify
 
-- start spring app and test local in browser
+# use correct jar version!
+java -jar target/nbh-1.0.1.jar   
 
-./mvnw clean spring-boot:run
 
 ## Build Docker File
 
@@ -31,7 +36,8 @@ gg:
 
 ./build-docker.sh
 
-- this builds docker image and copies docker image to server
+- this builds docker image and copies docker image to server (ssh settings must exist)
+
 
 ## Display Maintenance Page
 
@@ -41,6 +47,7 @@ gg:
 sudo ./maintenance.sh on
 
 - use url https://acceptance-test.nabahilfe.eu to still access nbh app
+
 
 ## DB-Migration (falls erforderlich)
 

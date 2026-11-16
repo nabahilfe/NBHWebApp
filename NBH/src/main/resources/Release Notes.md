@@ -1,5 +1,4 @@
-### Version 1.0.0
-- Erstellen von PDF's für Umsätze
-- Zeitscheck Statistik (Menüpunkt *Medien & Statistik*)
-- Anonyme WebApp API Aufrufe Statistik
-- Anonyme Altersstatistik der Mitglieder
+### Version 1.0.1
+
+- Zeitscheck-Kauf ist nun möglich wenn 5 oder weniger Stunden vorhanden sind.
+- Kleinere Bugs gefixt, die wahrscheinlich noch niemandem aufgefallen sind ;-)

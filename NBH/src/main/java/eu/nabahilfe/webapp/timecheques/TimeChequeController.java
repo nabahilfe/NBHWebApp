@@ -72,6 +72,7 @@ public class TimeChequeController {
 
     @PreAuthorize("hasRole('USER')")
     @GetMapping("/{id}")
+    @SuppressWarnings("unused")
     String viewTimeCheque(final Model model, @PathVariable Long id) {
 
         // Check if user has ADMIN or TIME_KEEPER or EXECUTIVE_MEMBER role - all of them
@@ -113,6 +114,7 @@ public class TimeChequeController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'TIME_KEEPER', 'AUDITOR', 'TREASURER', 'EXECUTIVE_MEMBER')")
     @GetMapping("/unaccounted")
+    @SuppressWarnings("unused")
     String listUnaccountedTimeCheques(final Model model) {
         log.debug("Listing unaccounted TimeCheques");
         model.addAttribute("timeCheques",
@@ -123,6 +125,7 @@ public class TimeChequeController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER', 'BOARD_MEMBER')")
     @GetMapping("/statistics")
+    @SuppressWarnings("unused")
     String statistics(final Model model, @RequestParam(required = false) Integer year) {
         // year=0 is the sentinel for "Alle Jahre" (all years)
         boolean allYears = (year != null && year == 0);
@@ -144,6 +147,7 @@ public class TimeChequeController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER', 'BOARD_MEMBER')")
     @GetMapping("/booking-report")
+    @SuppressWarnings("unused")
     String bookingReport(final Model model) {
         org.springframework.data.domain.Pageable top50 = org.springframework.data.domain.PageRequest.of(0, 50);
         model.addAttribute("bookings", timeTransferRepository.findForeignBookingsOrderByCreatedAtDesc(top50));
@@ -152,6 +156,7 @@ public class TimeChequeController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER', 'BOARD_MEMBER')")
     @GetMapping("/self-booking-report")
+    @SuppressWarnings("unused")
     String selfBookingReport(final Model model) {
         org.springframework.data.domain.Pageable top50 = org.springframework.data.domain.PageRequest.of(0, 50);
         model.addAttribute("bookings", timeTransferRepository.findSelfBookingsOrderByCreatedAtDesc(top50));
@@ -160,6 +165,7 @@ public class TimeChequeController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER', 'TREASURER', 'BOARD_MEMBER')")
     @GetMapping("/category-statistics")
+    @SuppressWarnings("unused")
     String categoryStatistics(final Model model, @RequestParam(required = false) Integer year) {
         boolean allYears = (year != null && year == 0);
         int selectedYear = allYears ? 0 : (year != null ? year : LocalDate.now().getYear());
@@ -180,6 +186,7 @@ public class TimeChequeController {
     // Create TimeCheque for specific Member
     @PreAuthorize("hasAnyRole('ADMIN', 'TIME_KEEPER', 'EXECUTIVE_MEMBER')")
     @GetMapping("/new")
+    @SuppressWarnings("unused")
     String addTimeCheque(final Model model, @RequestParam Long memberId) {
 
         Member member = memberRepository.findById(memberId).orElse(null);
@@ -197,7 +204,7 @@ public class TimeChequeController {
                 timeChequeRepository.findAllByAssignedTo_IdOrderByTransactionDateDesc(memberId));
         model.addAttribute("pricePerHour", resolveTimechequeeFeePerHour(LocalDate.now()).floatValue());
 
-        String validationError = validateTimeChequeBuying(member, tc, false);
+        String validationError = validateTimeChequeBuying(member, false);
         if (validationError != null) {
             model.addAttribute("errorMessage", validationError);
             log.debug("Validation error for TimeCheque for Member id={}: {}", memberId, validationError);
@@ -209,6 +216,7 @@ public class TimeChequeController {
     // Create TimeCheque for self Member
     @PreAuthorize("hasRole('USER')")
     @GetMapping("/newfromself/{memberId}")
+    @SuppressWarnings("unused")
     String addSelfTimeCheque(final Model model, @PathVariable Long memberId) {
 
         // For security, only allow access to buy timecheques where the current user is
@@ -232,7 +240,7 @@ public class TimeChequeController {
                 timeChequeRepository.findAllByAssignedTo_IdOrderByTransactionDateDesc(memberId));
         model.addAttribute("pricePerHour", resolveTimechequeeFeePerHour(LocalDate.now()).floatValue());
 
-        String validationError = validateTimeChequeBuying(member, tc, true);
+        String validationError = validateTimeChequeBuying(member, true);
         if (validationError != null) {
             model.addAttribute("errorMessage", validationError);
             log.debug("Validation error for TimeCheque for Member id={}: {}", memberId, validationError);
@@ -246,6 +254,7 @@ public class TimeChequeController {
     @PreAuthorize("hasRole('USER')")
     @Transactional(rollbackOn = Exception.class)
     @PostMapping
+    @SuppressWarnings("unused")
     String saveTimeCheque(final Model model, @RequestParam LocalDate orderDate, @RequestParam int hours) {
 
         TimeCheque tc = (TimeCheque) model.getAttribute("timeCheque");
@@ -327,12 +336,12 @@ public class TimeChequeController {
                                 + " gefunden. Wenden dich an den System Administrator! Einstellungen > Gebühren-Sätze da fehlen die Wert!"));
     }
 
-    private String validateTimeChequeBuying(Member member, TimeCheque timeCheque, boolean isSelfPurchase) {
+    private String validateTimeChequeBuying(Member member, boolean isSelfPurchase) {
         // Business Rule: TimeCheques can only be purchased if Member has less than 5
         // accumulated hours,
         if (member.getAccumulatedHours() != null
                 && member.getAccumulatedHours() > NbhConst.MIN_HOURS_FOR_TIME_CHEQUE) {
-            return "Zeitschecks können erst bei weniger als 6 Stunden Zeitguthaben erworben werden." +
+            return "Zeitschecks können erst bei weniger als " + (NbhConst.MIN_HOURS_FOR_TIME_CHEQUE + 1) + " Stunden Zeitguthaben erworben werden." +
                     " Aktuelles Zeitguthaben: " + member.getAccumulatedHours() + " Stunden.";
         }
         // Business Rule: Self-purchase of TimeCheques is only allowed if
