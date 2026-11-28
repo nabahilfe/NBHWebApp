@@ -6,19 +6,6 @@
     },
   ],
   "settings": {
-    "dotfileToggle.hideDotfiles": true,
-    "files.exclude": {
-        "**/.git": true,
-        "**/.svn": true,
-        "**/.hg": true,
-        "**/.jj": true,
-        "**/.DS_Store": true,
-        "**/Thumbs.db": true,
-        "**/.*": true,
-        "**/.vscode": true,
-        "**/.gitignore": true,
-        "**/.env": true
-    },
     "java.compile.nullAnalysis.mode": "automatic",
     "java.settings.url": "java-compiler.prefs",
     "better-todo-tree.tree.scanMode": "workspace only",
@@ -26,5 +13,10 @@
       "./mvnw": true,
     },
     "java.configuration.updateBuildConfiguration": "automatic",
-  },
+},
+"extensions": {
+    "recommendations": [
+        "enlightenedsolutionsllc.dotfile-toggle"
+    ]
+},
 }
