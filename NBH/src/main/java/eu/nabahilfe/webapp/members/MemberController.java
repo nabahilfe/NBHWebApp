@@ -165,6 +165,12 @@ public class MemberController {
         // save current value of searchTerm
         model.addAttribute("searchTerm", searchTerm);
         log.debug("Searching Members by '{}'", searchTerm);
+        
+        // Validate that the search term is at least 3 (non empty) characters long, set error msg if not
+        if (searchTerm == null || searchTerm.trim().length() < 3) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Es müssen mindestens 3 Buchstaben für die Mitgliedersuche eingegeben werden!");
+        }
+          
         return "redirect:/members";
     }
 
@@ -191,6 +197,15 @@ public class MemberController {
                 ? model.getAttribute("searchTerm").toString().trim()
                 : "");
 
+        Boolean resignedOnly = (model.getAttribute("resignedOnly") != null
+                && (Boolean) model.getAttribute("resignedOnly") ? Boolean.TRUE : Boolean.FALSE);
+
+        if (searchTerm.trim().length() < 3 && !resignedOnly) {
+            // we do not search if serachTerm is less than 3 chars
+            // error set from searchMembers() will be shown in returned page
+            return "members/list-members";
+        }
+
         int currentPage = page.orElse(0);
         int pageSize = size.orElse(NbhConst.PAGINATION_PAGE_SIZE);
 
@@ -201,9 +216,6 @@ public class MemberController {
         Sort sort = Sort.by(dir, orderBy);
 
         PageRequest pageRequest = PageRequest.of(currentPage, pageSize, sort);
-
-        Boolean resignedOnly = (model.getAttribute("resignedOnly") != null
-                && (Boolean) model.getAttribute("resignedOnly") ? Boolean.TRUE : Boolean.FALSE);
 
         Page<Member> memberPage = null;
         if (searchTerm.length() <= 0) {
