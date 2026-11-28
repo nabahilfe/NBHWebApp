@@ -22,9 +22,9 @@ gg:
 ./mvnw clean verify
 
 
-** always test with your correct jar version!
+** always test with the correct jar version!
 
-java -jar target/nbh-1.0.1.jar
+java -jar target/nbh-1.1.0.jar
 
 
 ** Build Docker File
