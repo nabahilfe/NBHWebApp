@@ -721,7 +721,7 @@ public class MemberController {
         boolean hasSalutation = member.getSalutation() != null && !member.getSalutation().isBlank();
         boolean hasInstitution = member.getInstitution() != null && !member.getInstitution().isBlank();
         if (hasSalutation == hasInstitution)
-            return "Bitte geben Sie entweder eine Anrede oder eine Institution an.";
+            return "Bitte eine Anrede oder eine Institution eingeben!";
 
         // check age
         if (Period.between(member.getBirthdate(), currentDate).getYears() < NbhConst.MIN_MEMBER_AGE)
