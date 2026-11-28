@@ -1,4 +1,8 @@
-### Version 1.0.1
+### Version 1.1.0
 
-- Zeitscheck-Kauf ist nun möglich wenn 5 oder weniger Stunden vorhanden sind.
+- Strikte DSGVO-Umsetzung für die Sichtbarkeit von Mitgliederdaten.
+  - Per Default keine Daten außer Namen für andere Mitglieder sichtbar.
+  - Mit einem Update wird ein Opt-In für Datenfreigabe möglich sein.
+  - In der Mitgliedersuche müssen mindestens 3 Zeichen eingegeben werden.
+- Zeitscheck-Kauf durch Vorstand möglich wenn höchstens 50 Stunden vorhanden sind.
 - Kleinere Bugs gefixt, die wahrscheinlich noch niemandem aufgefallen sind ;-)

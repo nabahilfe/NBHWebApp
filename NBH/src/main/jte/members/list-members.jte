@@ -165,15 +165,6 @@
 
         </table>
 
-
-        @if (ctxt != null && ctxt.isAdminOrExecutive())
-            <!-- add button to creeate new member -->
-            <form action="/members/new" method="get">
-                <button type="submit" class="btn btn-outline-primary bi-plus-circle"> Mitglied hinzufügen</button>
-            </form>
-            <br/>
-        @endif
-
         <!-- Pagination controls -->
         @if(memberPage.getTotalPages() > 0)
             <nav aria-label="Page navigation example">
@@ -189,6 +180,14 @@
 
     @endif
 
+    @if (ctxt != null && ctxt.isAdminOrExecutive())
+        <!-- add button to creeate new member -->
+        <form action="/members/new" method="get">
+            <button type="submit" class="btn btn-outline-primary bi-plus-circle"> Mitglied hinzufügen</button>
+        </form>
+        <br/>
+    @endif
+    
     @template.components.display-statusmessage(successMessage, errorMessage)
 
 

@@ -24,7 +24,7 @@ gg:
 
 ** always test with the correct jar version!
 
-java -jar target/nbh-1.1.0.jar
+java -jar target/nbh-X.Y.Z.jar
 
 
 ** Build Docker File
