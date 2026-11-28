@@ -22,6 +22,11 @@
 @param String username = null
 @param Boolean isAuthenticated = false
 
+<!-- FIXME: must be deleted and replaced by member method where used -->
+@param Boolean showAddress = false
+@param Boolean showEmail = false
+@param Boolean showPhoneNumber = false
+
 @param eu.nabahilfe.webapp.security.CsrfHiddenInput csrfHiddenInput
 @param eu.nabahilfe.webapp.security.ViewContext ctxt
 @param GlobalModelAttributes globalModelAttributes
@@ -51,104 +56,105 @@
 
       <thead class="table-light">
         <tr>
-          <th scope="col" data-col="lastName" data-order="${orderBy.equals("lastName") ? order : ""}">
-                Name ${orderBy.equals("lastName") ? (order.equals("asc") ? "↑" : "↓") : "↕"}</th>
+            <th scope="col" data-col="lastName" data-order="${orderBy.equals("lastName") ? order : ""}">
+                    Name ${orderBy.equals("lastName") ? (order.equals("asc") ? "↑" : "↓") : "↕"}</th>
 
-          @if (ctxt != null && ctxt.hasAnyRole("ADMIN", "EXECUTIVE_MEMBER"))
-              <th scope="col" data-col="isGeoValidated" data-order="${orderBy.equals("isGeoValidated") ? order : ""}">
-                    Adresse ${orderBy.equals("isGeoValidated") ? (order.equals("asc") ? "↑" : "↓") : "↕"}</th>
-          @else
-              <th scope="col">Adresse</th>
-          @endif
-          @if (ctxt != null && ctxt.hasAnyRole("ADMIN", "EXECUTIVE_MEMBER"))
-              <th scope="col" data-col="role.roleName" data-order="${orderBy.equals("role.roleName") ? order : ""}">
-                    Rolle ${orderBy.equals("role.roleName") ? (order.equals("asc") ? "↑" : "↓") : "↕"}</th>
-          @endif
-          <th scope="col" data-col="email" data-order="${orderBy.equals("email") ? order : ""}">
+            @if (ctxt != null && ctxt.isAdminOrExecutive())
+                <th scope="col" data-col="isGeoValidated" data-order="${orderBy.equals("isGeoValidated") ? order : ""}">
+                        Adresse ${orderBy.equals("isGeoValidated") ? (order.equals("asc") ? "↑" : "↓") : "↕"}</th>
+            @else
+                <th scope="col">Adresse</th>
+            @endif
+                
+            <th scope="col" data-col="role.roleName" data-order="${orderBy.equals("role.roleName") ? order : ""}">
+                Rolle ${orderBy.equals("role.roleName") ? (order.equals("asc") ? "↑" : "↓") : "↕"}</th>
+            <th scope="col" data-col="email" data-order="${orderBy.equals("email") ? order : ""}">
                 E-Mail ${orderBy.equals("email") ? (order.equals("asc") ? "↑" : "↓") : "↕"}</th>
-          <th scope="col">Telefon</th>
+            <th scope="col">Telefon</th>
 
-          @if (ctxt != null && ctxt.hasAnyRole("ADMIN", "EXECUTIVE_MEMBER"))
-              <th scope="col" class="text-end" data-col="accumulatedHours" data-order="${orderBy.equals("accumulatedHours") ? order : ""}">
-                    Guthaben ${orderBy.equals("accumulatedHours") ? (order.equals("asc") ? "↑" : "↓") : "↕"}</th>
-              <th scope="col" class="text-center" title="Zeitschecks kaufen">Zeitscheck</th>
-              <th scope="col" class="text-center" title="Zeitschecks herunterladen">Download</th>
-          @endif
+            @if (ctxt != null && ctxt.isAdminOrExecutive())
+                <th scope="col" class="text-end" data-col="accumulatedHours" data-order="${orderBy.equals("accumulatedHours") ? order : ""}">
+                        Guthaben ${orderBy.equals("accumulatedHours") ? (order.equals("asc") ? "↑" : "↓") : "↕"}</th>
+                <th scope="col" class="text-center" title="Zeitschecks kaufen">Zeitscheck</th>
+                <th scope="col" class="text-center" title="Zeitschecks herunterladen">Download</th>
+            @endif
         </tr>
       </thead>
 
       <tbody>
         @for (Member member : memberPage.getContent())
             <tr>
-                  @if (ctxt != null && ctxt.hasAnyRole("ADMIN", "EXECUTIVE_MEMBER"))
-                      <td><a class="text-decoration-none" href="/members/${member.getId()}">${member.getLastName()} ${member.getFirstName()}</a></td>
-                  @else
+                <!-- Display name, clickable only for Admin and Executive to edit member Data -->
+                @if (ctxt != null && ctxt.isAdminOrExecutive())
+                    <td><a class="text-decoration-none" href="/members/${member.getId()}">${member.getLastName()} ${member.getFirstName()}</a></td>
+                @else
                     <td>${member.getLastName()} ${member.getFirstName()}</td>
-                  @endif
+                @endif
 
-                  <td>
-                      @if(member.isSystemMember())
-                          <span class="bi bi-geo-alt-fill" style="visibility:hidden;"></span>
-                          ${member.getAddress()}
-                      @elseif(member.getLatitude() != null && member.getLongitude() != null)
+                <!-- show address an if its validatetd or not -->
+                <td>
+                    @if(member.isSystemMember()) <!-- system members have no address -->
+                        <span class="bi bi-geo-alt-fill" style="visibility:hidden;"></span>
+                        &nbsp;
+
+                    <!-- show address only if opted in or for admins or executive members -->
+                    @elseif(member.getLatitude() != null && member.getLongitude() != null && ((ctxt != null && ctxt.isAdminOrExecutive()) || showAddress))
                         <span class="bi bi-geo-alt-fill text-success" title="Adresse validiert"></span>
                         <a href="#"
-                           onclick="openMap(${member.getLatitude()}, ${member.getLongitude()}, encodeURIComponent('${member.getAddress()}')); return false;"
-                           class="text-decoration-none"
-                           title="Navigation starten">
-                           ${member.getAddress()}
+                            onclick="openMap(${member.getLatitude()}, ${member.getLongitude()}, encodeURIComponent('${member.getAddress()}')); return false;"
+                            class="text-decoration-none"
+                            title="Navigation starten">
+                            ${member.getAddress()}
                         </a>
-                      @else
-                          <span class="bi bi-geo-alt-fill text-danger" title="Adresse nicht validiert"></span>
-                          <a href="https://www.google.com/maps/search/?api=1&query=${member.getAddress().replace(" ", "+")}" target="_blank"
-                                   rel="noopener noreferrer" class="text-decoration-none" title="In Google Maps öffnen"> ${member.getAddress()}
-                          </a>
-                      @endif
-                  </td>
+                    @elseif((ctxt != null && ctxt.isAdminOrExecutive()) | showAddress)
+                        <span class="bi bi-geo-alt-fill text-danger" title="Adresse nicht validiert"></span>
+                        <a href="https://www.google.com/maps/search/?api=1&query=${member.getAddress().replace(" ", "+")}" target="_blank"
+                                rel="noopener noreferrer" class="text-decoration-none" title="In Google Maps öffnen"> ${member.getAddress()}
+                        </a>
+                    @endif
+                </td>
 
-                  @if (ctxt != null && ctxt.hasAnyRole("ADMIN", "EXECUTIVE_MEMBER"))
-                      <td>${member.getRole() != null ? member.getRole().getRoleName() : ""}</td>
-                  @endif
+                <td>${member.getRole() != null ? member.getRole().getRoleName() : ""}</td>
 
-                  <td>
-                      @if(member.getEmail() != null && !member.getEmail().isBlank())
-                          <a href="mailto:${member.getEmail()}" class="text-decoration-none">${member.getEmail()}</a>
-                      @endif
-                  </td>
+                <td>
+                    @if(member.getEmail() != null && !member.getEmail().isBlank() && ((ctxt != null && ctxt.isAdminOrExecutive()) || showEmail))
+                        <a href="mailto:${member.getEmail()}" class="text-decoration-none">${member.getEmail()}</a>
+                    @endif
+                </td>
 
-                  <td>
-                      @if(member.getPhoneNumber() != null && !member.getPhoneNumber().isBlank())
-                          <a href="tel:${member.getPhoneNumber().replace(" ", "")}" class="text-decoration-none"> ${member.getPhoneNumber()}
-                          </a>
-                      @endif
-                  </td>
+                <td>
+                    @if(member.getPhoneNumber() != null && !member.getPhoneNumber().isBlank() && ((ctxt != null && ctxt.isAdminOrExecutive()) || showPhoneNumber))
+                        <a href="tel:${member.getPhoneNumber().replace(" ", "")}" class="text-decoration-none"> ${member.getPhoneNumber()}
+                        </a>
+                    @endif
+                </td>
 
-                  @if(ctxt != null && ctxt.hasAnyRole("ADMIN", "EXECUTIVE_MEMBER"))
-                      <td class="text-end">
-                        ${member.getAccumulatedHours() != null ? member.getAccumulatedHours() + " h" : ""}
-                      </td>
+                @if(ctxt != null && ctxt.hasAnyRole("ADMIN", "EXECUTIVE_MEMBER"))
+                    <td class="text-end">
+                    ${member.getAccumulatedHours() != null ? member.getAccumulatedHours() + " h" : ""}
+                    </td>
 
-                      @if(member.isSystemMember())
-                          <!-- do not show buy, download buttons for system members -->
-                          <td class="text-center"></td>
-                          <td class="text-center"></td>
-                      @else
-                          <!-- show action buttons only for inactive members -->
-                          <td class="text-center">
-                            <a class="btn btn-outline-primary btn-sm bi-plus-lg" href="/timecheques/new?memberId=${member.getId()}" role="button" title="Zeitschecks kaufen"></a>
-                          </td>
+                    @if(member.isSystemMember())
+                        <!-- do not show buy, download buttons for system members -->
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
+                    @else
+                        <!-- show action buttons only for inactive members -->
+                        <td class="text-center">
+                        <a class="btn btn-outline-primary btn-sm bi-plus-lg" href="/timecheques/new?memberId=${member.getId()}" role="button" title="Zeitschecks kaufen"></a>
+                        </td>
 
-                          <td>
-                            <form action="/download/timecheque-pdf" method="get">
-                                <input type="hidden" name="memberId" value="${member.getId()}">
-                                <div class="text-center">
-                                    <button type="submit" class="btn btn-outline-primary btn-sm bi-download" title="Zeitschecks herunterladen"></button>
-                                </div>
-                            </form>
-                          </td>
-                      @endif
+                        <td>
+                        <form action="/download/timecheque-pdf" method="get">
+                            <input type="hidden" name="memberId" value="${member.getId()}">
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-outline-primary btn-sm bi-download" title="Zeitschecks herunterladen"></button>
+                            </div>
+                        </form>
+                        </td>
+                    @endif
 
-                  @endif
+                @endif
 
             </tr>
         @endfor
@@ -157,7 +163,7 @@
     </table>
 
 
-    @if (ctxt != null && ctxt.hasAnyRole("ADMIN", "EXECUTIVE_MEMBER"))
+    @if (ctxt != null && ctxt.isAdminOrExecutive())
         <!-- add button to creeate new member -->
         <form action="/members/new" method="get">
             <button type="submit" class="btn btn-outline-primary bi-plus-circle"> Mitglied hinzufügen</button>
