@@ -337,18 +337,28 @@ public class TimeChequeController {
     }
 
     private String validateTimeChequeBuying(Member member, boolean isSelfPurchase) {
-        // Business Rule: TimeCheques can only be purchased if Member has less than 5
-        // accumulated hours,
-        if (member.getAccumulatedHours() != null
-                && member.getAccumulatedHours() > NbhConst.MIN_HOURS_FOR_TIME_CHEQUE) {
-            return "Zeitschecks können erst bei weniger als " + (NbhConst.MIN_HOURS_FOR_TIME_CHEQUE + 1) + " Stunden Zeitguthaben erworben werden." +
-                    " Aktuelles Zeitguthaben: " + member.getAccumulatedHours() + " Stunden.";
-        }
-        // Business Rule: Self-purchase of TimeCheques is only allowed if
-        // directDebitAuthorization is true.
+
+        // Business Rule: Self-purchase of TimeCheques only allowed if directDebitAuthorization is true.
         if (isSelfPurchase && !member.getDirectDebitAuthorization()) {
             return "Selbstkauf von Zeitschecks ist nur möglich wenn eine Lastschriftgenehmigung vorliegt.";
         }
+
+        int hours = member.getAccumulatedHours() == null ? 0 : member.getAccumulatedHours();
+
+        // Business Rule: TimeCheques can only be selfe-purchased if Member has max 5 accumulated hours
+        if (isSelfPurchase && hours > NbhConst.MIN_HOURS_FOR_TIME_CHEQUE_BUY) {
+            return "Zeitschecks können erst ab " + (NbhConst.MIN_HOURS_FOR_TIME_CHEQUE_BUY) 
+                    + " Stunden Zeitguthaben erworben werden." 
+                    + " Aktuelles Zeitguthaben ist höher: " + member.getAccumulatedHours() + " Stunden.";
+        }
+
+        // Business Rule: TimeCheques can only be purchased by exwcutive if Member has max 50 accumulated hours
+        if (!isSelfPurchase && hours > NbhConst.MIN_HOURS_FOR_TIME_CHEQUE_EXECUTIVE_BUY) {
+            return "Zeitschecks können erst ab " + (NbhConst.MIN_HOURS_FOR_TIME_CHEQUE_EXECUTIVE_BUY) 
+                    + " Stunden Zeitguthaben erworben werden." 
+                    + " Aktuelles Zeitguthaben ist höher: " + member.getAccumulatedHours() + " Stunden.";
+        }
+
         return null;
     }
 

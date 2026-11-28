@@ -27,7 +27,8 @@ public final class NbhConst {
 
     public static final Integer START_MEMBER_NUMBER = 1001;
 
-    public static final Integer MIN_HOURS_FOR_TIME_CHEQUE = 5;
+    public static final Integer MIN_HOURS_FOR_TIME_CHEQUE_BUY = 5;
+    public static final Integer MIN_HOURS_FOR_TIME_CHEQUE_EXECUTIVE_BUY = 50;
 
     public static final String SOZIALKONTO_FIRST_NAME = "Sozialkonto";
     public static final String SOZIALKONTO_LAST_NAME = "Nachbarschaftshilfe";
