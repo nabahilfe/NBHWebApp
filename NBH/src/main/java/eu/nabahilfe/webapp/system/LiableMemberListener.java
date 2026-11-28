@@ -19,35 +19,34 @@ public class LiableMemberListener {
 
 		Member current = securityUtils.getCurrentUser();
 
-		if (entity instanceof Accountable accountable) {
-
-			if (accountable.getLiableMemberName() == null || accountable.getLiableMemberName().isEmpty()) {
-				if (current != null) {
-					accountable.setLiableMemberName(current.getName());
-				} else {
-					// Handle the case where current user is null, if necessary
-					// For example, you might want to throw an exception or log a warning
-					throw new IllegalStateException(
-							"Current user is not available for setting liable member name in Accountable.");
-				}
-			}
-			return;
-		}
-
-		if (entity instanceof AccountingEntry accEntry) {
-
-			if (accEntry.getLiableMemberName() == null || accEntry.getLiableMemberName().isEmpty()) {
-				if (current != null) {
-					accEntry.setLiableMemberName(current.getName());
-				} else {
-					// Handle the case where current user is null, if necessary
-					// For example, you might want to throw an exception or log a warning
-					throw new IllegalStateException(
-							"Current user is not available for setting liable member name in AccountingEntry.");
-				}
-			}
-			return;
-		}
+            switch (entity) {
+                case Accountable accountable -> {
+                    if (accountable.getLiableMemberName() == null || accountable.getLiableMemberName().isEmpty()) {
+                        if (current != null) {
+                            accountable.setLiableMemberName(current.getName());
+                        } else {
+                            // Handle the case where current user is null, if necessary
+                            // For example, you might want to throw an exception or log a warning
+                            throw new IllegalStateException(
+                                    "Current user is not available for setting liable member name in Accountable.");
+                        }
+                    }
+                }
+                case AccountingEntry accEntry -> {
+                    if (accEntry.getLiableMemberName() == null || accEntry.getLiableMemberName().isEmpty()) {
+                        if (current != null) {
+                            accEntry.setLiableMemberName(current.getName());
+                        } else {
+                            // Handle the case where current user is null, if necessary
+                            // For example, you might want to throw an exception or log a warning
+                            throw new IllegalStateException(
+                                    "Current user is not available for setting liable member name in AccountingEntry.");
+                        }
+                    }
+                }
+                default -> {
+                }
+            }
 
 	}
 }
