@@ -5,4 +5,6 @@
   - Mit einem Update wird ein Opt-In für Datenfreigabe möglich sein.
   - In der Mitgliedersuche müssen mindestens 3 Zeichen eingegeben werden.
 - Zeitscheck-Kauf durch Vorstand möglich wenn höchstens 50 Stunden vorhanden sind.
-- Kleinere Bugs gefixt, die wahrscheinlich noch niemandem aufgefallen sind ;-)
+  - Leider notwendig da Zeitschecks oft lange nicht abgegeben werden.
+- Kontrolle und Bestätigung vor Zeitscheck Übertragung um Fehlbuchungen zu minimieren.
+- Kleinere Bugs gefixt, die wahrscheinlich noch niemandem aufgefallen sind 😉.
