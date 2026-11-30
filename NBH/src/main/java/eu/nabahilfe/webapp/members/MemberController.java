@@ -25,6 +25,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -187,11 +188,15 @@ public class MemberController {
 
     @PreAuthorize("hasAnyRole('USER', 'ADMIN', 'EXECUTIVE_MEMBER')")
     @GetMapping
+    @SuppressWarnings("unused")
     String listAllMembersPaginated(final Model model,
             @RequestParam(required = false, defaultValue = "lastName") String orderBy,
             @RequestParam(required = false, defaultValue = "asc") String order,
             @RequestParam Optional<Integer> page, @RequestParam Optional<Integer> size,
-            RedirectAttributes redirectAttributes) {
+            Authentication authentication, RedirectAttributes redirectAttributes) {
+
+        boolean isAdmin = authentication.getAuthorities().stream()
+                .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
 
         String searchTerm = (model.getAttribute("searchTerm") != null
                 ? model.getAttribute("searchTerm").toString().trim()
@@ -216,30 +221,26 @@ public class MemberController {
         Sort sort = Sort.by(dir, orderBy);
 
         PageRequest pageRequest = PageRequest.of(currentPage, pageSize, sort);
+        Page<Member> memberPage;
 
-        Page<Member> memberPage = null;
-        if (searchTerm.length() <= 0) {
-            if (resignedOnly) {
-                memberPage = memberRepository.findAllInactive(pageRequest);
-            } else {
-                memberPage = memberRepository.findAllActive(pageRequest);
-            }
-        } else {
+        if (resignedOnly) {
+            memberPage = memberRepository.findAllInactive(pageRequest);
+        } 
+        else {
             Integer memberNmbr = null;
             if (searchTerm.matches("\\d+")) {
                 try {
-                    memberNmbr = Integer.parseInt(searchTerm);
+                    memberNmbr = Integer.valueOf(searchTerm);
                 } catch (NumberFormatException e) {
-                    log.warn("Failed to parse searchTerm '{}' as member number, ignoring numeric search term",
-                            searchTerm);
+                    log.warn("Failed to parse searchTerm '{}' as member number, ignoring numeric search term", searchTerm);
                 }
             }
-            if (resignedOnly) {
-                memberPage = memberRepository.findAllInactive(pageRequest);
+
+            if (isAdmin && searchTerm.equals("***")) {
+                memberPage = memberRepository.findAllActive(pageRequest);
             } else {
-                memberPage = memberRepository
-                        .findAllActiveByLastNameContainingIgnoreCaseOrFirstNameContainingIgnoreCaseOrMemberNmbr(
-                                searchTerm, searchTerm, memberNmbr, pageRequest);
+                memberPage = memberRepository.findAllActiveByLastNameContainingIgnoreCaseOrFirstNameContainingIgnoreCaseOrMemberNmbr(
+                        searchTerm, searchTerm, memberNmbr, pageRequest);
             }
         }
 
@@ -251,8 +252,7 @@ public class MemberController {
         redirectAttributes.addFlashAttribute("orderBy", orderBy);
         redirectAttributes.addFlashAttribute("order", order);
 
-        log.debug("\nFound {} members matching serchTerm='{}' and sort='{}'", memberPage.getTotalElements(), searchTerm,
-                sort);
+        log.debug("\nFound {} members matching serchTerm='{}' and sort='{}'", memberPage.getTotalElements(), searchTerm, sort);
 
         int totalPages = memberPage.getTotalPages();
         if (totalPages > 0) {
@@ -268,6 +268,7 @@ public class MemberController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER')")
     @GetMapping("/{id}")
+    @SuppressWarnings("unused")
     String editMember(final Model model, @PathVariable Long id, RedirectAttributes redirectAttributes,
             @RequestParam(required = false) Integer year,
             jakarta.servlet.http.HttpSession session) {
