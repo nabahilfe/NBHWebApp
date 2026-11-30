@@ -7,4 +7,5 @@
 - Zeitscheck-Kauf durch Vorstand möglich wenn höchstens 50 Stunden vorhanden sind.
   - Leider notwendig da Zeitschecks oft lange nicht abgegeben werden.
 - Kontrolle und Bestätigung vor Zeitscheck Übertragung um Fehlbuchungen zu minimieren.
+- Kontrolle und Bestätigung der Vorschreibung der Mitgliedsbeiträge.
 - Kleinere Bugs gefixt, die wahrscheinlich noch niemandem aufgefallen sind 😉.
