@@ -189,7 +189,7 @@
         /*
           setupAutocomplete(inputId, hiddenId, resultId)
           - Binds an input listener on the visible text input.
-          - Performs a fetch to /api/members/search?q=... when at least 2 characters are entered.
+          - Performs a fetch to /api/members/search?q=... when at least 3 characters are entered.
           - Populates the provided UL with clickable LI items. Clicking an item sets the
             visible input to a readable label and the hidden input to the selected user ID.
           - Dispatches a 'change' event on the hidden input so other listeners (validation) run.
@@ -204,7 +204,7 @@
                 results.innerHTML = "";
                 hidden.value = "";
 
-                if (q.length < 2) return;
+                if (q.length < 3) return;
 
                 const response = await fetch("/api/members/search?q=" + encodeURIComponent(q));
                 const users = await response.json();
