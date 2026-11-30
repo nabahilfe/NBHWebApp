@@ -80,6 +80,39 @@
         </div>
     </form>
 
+    <!-- Bootstrap Modal for confirmation -->
+    <div class="modal fade" id="confirmCreateFeesModal" tabindex="-1" aria-labelledby="confirmCreateFeesModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #77DD77;">
+                    <h5 class="modal-title" id="confirmCreateFeesModalLabel">Mitgliedsbeitrag Buchung erstellen</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p style="text-align: center;">Für alle Mitglieder aus der Liste, bei denen</p>
+                    <p style="text-align: center;"><strong>Keine Vorschreibung</strong></p>
+                    <p style="text-align: center;"><strong><u><i>ausgewählt wurde</i></u></strong>  (das muss man selber machen),
+                        wird automatisch eine Buchung mit 0 Euro erstellt. Es kann dann für dieses Jahr kein Mitgliedsbeitrags mehr für dieses Mitglied eingehoben werden.
+                    </p>
+
+                    <p><hr/></p>
+
+                    <p style="text-align: center;">Für alle Mitglieder aus der Liste, bei denen</p>
+                    <p style="text-align: center;"><strong>Keine Vorschreibung</strong></p>
+                    <p style="text-align: center;"><strong><u><i>nicht ausgewählt</i></u></strong> wurde (das ist die Voreinstellung), 
+                        wird automatisch ein Buchungsdatensatz zur Einhebung des Mitgliedsbeitrags angelegt.
+                    </p>
+                    
+                    <p style="text-align: center;"><strong>Das kann nicht rückgängig gemacht werden!</strong></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                    <button type="button" class="btn btn-primary" id="confirmCreateFeesBtn">Buchungen anlegen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <br/>
 
     @template.components.display-statusmessage(successMessage, errorMessage)
@@ -121,9 +154,17 @@
                 });
             });
 
-            // --- Form submission: submit all memberIds with their doNotCharge flag ---
+            // --- Form submission with modal confirmation ---
             document.getElementById("feesForm").addEventListener("submit", function (e) {
                 e.preventDefault();
+                
+                // Show the confirmation modal
+                const modal = new bootstrap.Modal(document.getElementById('confirmCreateFeesModal'));
+                modal.show();
+            });
+
+            // --- Handle confirm button in modal ---
+            document.getElementById("confirmCreateFeesBtn").addEventListener("click", function() {
                 const container = document.getElementById("memberIdContainer");
                 container.innerHTML = "";
 
@@ -141,7 +182,8 @@
                     container.appendChild(flagInput);
                 });
 
-                this.submit();
+                // Submit the form
+                document.getElementById("feesForm").submit();
             });
 
         });
