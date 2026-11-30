@@ -318,7 +318,7 @@
             document.getElementById("confirmOffer").textContent = offerText;
             document.getElementById("confirmDate").textContent = serviceDate;
             document.getElementById("confirmHours").textContent = hours + " Stunden";
-            document.getElementById("confirmNote").textContent = noteText || "-";
+            document.getElementById("confirmNote").textContent = noteText || "";
 
             // Show modal
             const modal = new bootstrap.Modal(document.getElementById('confirmModal'));
