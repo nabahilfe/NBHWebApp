@@ -1,4 +1,4 @@
-*** WICHTIG WICHTIG WICHTIG
+.*** WICHTIG WICHTIG WICHTIG
 *** Im file application.yaml unbedingt die development settings deaktivieren und die deployment settings aktivieren! Für development dann wieder umkehren!
 
 gg:
@@ -25,6 +25,8 @@ gg:
 ** always test with the correct jar version!
 
 java -jar target/nbh-X.Y.Z.jar
+
+Start testing....
 
 
 ** Build Docker File
