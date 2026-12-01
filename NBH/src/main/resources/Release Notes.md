@@ -8,4 +8,5 @@
   - Leider notwendig da Zeitschecks oft lange nicht abgegeben werden.
 - Kontrolle und Bestätigung vor Zeitscheck Übertragung um Fehlbuchungen zu minimieren.
 - Kontrolle und Bestätigung der Vorschreibung der Mitgliedsbeiträge.
+- Einheitliches Layout für alle Modalen Dialoge.
 - Kleinere Bugs gefixt, die wahrscheinlich noch niemandem aufgefallen sind 😉.
