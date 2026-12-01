@@ -43,6 +43,10 @@ public class ViewContext {
         return user != null && user.isExecutiveMember();
     }
 
+    public boolean isAdminOrExecutive() {
+        return user != null && (user.isAdmin() || user.isExecutiveMember());
+    }
+
     public boolean isTreasurer() {
         return user != null && user.isTreasurer();
     }

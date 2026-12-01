@@ -41,7 +41,7 @@
                     type="file"
                     class="form-control"
                     name="images"
-                    accept=".jpg,.jpeg,.png,.webp"
+                    accept=".jpg,.jpeg,.png"
                     multiple
                     required
                     data-max-files="10">

@@ -146,7 +146,7 @@
                                     Mitglieder
                                 </button>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="/members">Mitglieder verwalten</a></li>
+                                    <li><a class="dropdown-item" href="/members">Mitglied hinzufügen</a></li>
                                     <li><a class="dropdown-item" href="/members/resigned">Ausgetretene Mitglieder</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li><a class="dropdown-item" href="/members/open-membership-fees">Mitgliedsbeiträge vorschreiben</a></li>
@@ -165,7 +165,9 @@
                                 </button>
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="/timetransfers/new">Zeitschecks verbuchen</a></li>
-                                    <li><a class="dropdown-item" href="/members">Zeitscheck erstellen</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="/timecheques/booking-report">Fremd-verbuchte Zeitschecks</a></li>
+                                    <li><a class="dropdown-item" href="/timecheques/self-booking-report">Selbst-verbuchte Zeitschecks</a></li>
                                 </ul>
                             </li>
                         @endif
@@ -211,7 +213,6 @@
                                     <li><a class="dropdown-item" href="/accountings/show-accountings">Umsätze</a></li>
                                 </ul>
 
-
                             </li>
                         @endif
 
@@ -227,7 +228,7 @@
 
                             <ul class="dropdown-menu">
                                 <!-- Foto- und Dokumenten-Galerien -->
-                                <li><a class="dropdown-item" href="/gallery/user-list">Fotos</a></li>
+                                <li><a class="dropdown-item" href="/gallery/user-list">Fotos & Bilder</a></li>
                                 <li><a class="dropdown-item" href="/library/user-list">Dokumente</a></li>
                                 <li><a class="dropdown-item" href="/charts/timecheques/distribution">Statistik Zeitschecks</a></li>
                             </ul>
@@ -371,7 +372,7 @@
         <!-- Release Notes Modal -->
         <div class="modal fade" id="releaseNotesModal" tabindex="-1" aria-labelledby="releaseNotesModalLabel" >
             <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-                <div class="modal-content border-success-subtle">
+                <div class="modal-content">
                     <div class="modal-header" style="background-color: #77DD77;">
                         <h5 class="modal-title fw-semibold" id="releaseNotesModalLabel">
                             <i class="bi bi-journal-text me-2"></i>Release Notes

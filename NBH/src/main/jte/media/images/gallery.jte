@@ -146,9 +146,9 @@
 
             @if (!Boolean.TRUE.equals(readOnly))
                 <div class="modal fade" id="confirmDeleteImageModal" tabindex="-1" >
-                    <div class="modal-dialog">
+                    <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">
-                            <div class="modal-header">
+                            <div class="modal-header" style="background-color: #77DD77;">
                                 <h5 class="modal-title">Bild wirklich löschen?</h5>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
@@ -294,7 +294,7 @@
                     border-radius: 0.4rem;
                     overflow: hidden;
                 }
-
+                
                 #galleryLightboxModal .gallery-lightbox-image {
                     max-width: 100%;
                     max-height: 88vh;

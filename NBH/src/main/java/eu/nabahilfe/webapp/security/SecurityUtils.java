@@ -65,4 +65,14 @@ public class SecurityUtils {
         return false;
     }
 
+    public boolean isAdminOrExecutive() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.getPrincipal() instanceof CustomUserDetails) {
+            return ((CustomUserDetails) authentication.getPrincipal()).hasAnyRole("ADMIN", "EXECUTIVE_MEMBER");
+        }
+        return false;
+    } 
+
+
+
 }

@@ -39,7 +39,6 @@ public class MemberSearchController {
             .toList();
     }
 
-    record MemberDTO(Long id, String nameAndAdress) {
-
+    public record MemberDTO(Long id, String nameAndAdress) {
     }
 }

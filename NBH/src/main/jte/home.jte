@@ -53,8 +53,8 @@
                         <!-- Logout Confirm Modal -->
                         <div class="modal fade" id="logoutConfirmModal" tabindex="-1" aria-labelledby="logoutConfirmModalLabel" >
                             <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content">
-                                    <div class="modal-header">
+                                <div class="modal-content ">
+                                    <div class="modal-header" style="background-color: #77DD77;">
                                         <h5 class="modal-title" id="logoutConfirmModalLabel">Abmelden</h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
                                     </div>
@@ -63,7 +63,7 @@
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
-                                        <form action="/registration/logout" method="post">
+                                        <form action="/registration/logout" method="post" id="logoutForm">
                                             ${csrfHiddenInput}
                                             <button type="submit" class="btn btn-danger bi bi-box-arrow-left"> Abmelden</button>
                                         </form>
@@ -145,7 +145,7 @@
 
             <div class="modal fade" id="moreInfoModal" tabindex="-1" aria-labelledby="moreInfoModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-                    <div class="modal-content border-success-subtle">
+                    <div class="modal-content">
                         <div class="modal-header" style="background-color: #77DD77;">
                             <h5 class="modal-title fw-semibold" id="moreInfoModalLabel">Mehr Infos</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>

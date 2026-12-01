@@ -7,21 +7,9 @@
     "**/generated-sources": true
   }
 ,
-  "files.exclude": {
-    "**/.git": true,
-    "**/.svn": true,
-    "**/.hg": true,
-    "**/.jj": true,
-    "**/Thumbs.db": true,
-    "**/generated-sources": true,
-    "**/target": true,
-    "**/jte-classes": true
-  },
-  
-  "dotfileToggle.hideDotfiles": false,
+  "dotfileToggle.hideDotfiles": true,
   "java.debug.settings.onBuildFailureProceed": true,
   "java.configuration.updateBuildConfiguration": "interactive",
   "java.settings.url": "${workspaceFolder}/.vscode/settings.prefs"
 
 }
-

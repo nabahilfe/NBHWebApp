@@ -41,7 +41,7 @@
 
     <div class="container d-flex justify-content-center">
 
-        <form action="/timetransfers/fromself" method="post">
+        <form action="/timetransfers/fromself" method="post" id="timeTransferForm">
             ${csrfHiddenInput}
 
             <div class="row">
@@ -137,7 +137,7 @@
             <br/>
 
             <!-- Form actions: submit posts the transfer; reset clears client-side inputs -->
-            <button id="submitBtn" class="btn btn-primary bi-card-checklist" type="submit"> Zeitscheck verbuchen</button>
+            <button id="submitBtn" class="btn btn-primary bi-card-checklist" type="button"> Zeitscheck übergeben</button>
             <button class="btn btn-secondary" type="button" onclick="resetInputs()">Eingabe löschen</button>
 
         </form>
@@ -149,12 +149,46 @@
     @template.components.display-statusmessage(successMessage, errorMessage)
 
 
+    <!-- Confirmation Modal -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #77DD77;">
+                    <h5 class="modal-title" id="confirmModalLabel">Zeitscheck übergeben</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+                </div>
+                <div class="modal-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">Zeitscheck an</dt>
+                        <dd class="col-sm-8" id="confirmUserTo"></dd>
+
+                        <dt class="col-sm-4">Kategorie</dt>
+                        <dd class="col-sm-8" id="confirmOffer"></dd>
+
+                        <dt class="col-sm-4">Datum</dt>
+                        <dd class="col-sm-8" id="confirmDate"></dd>
+
+                        <dt class="col-sm-4">Stunden</dt>
+                        <dd class="col-sm-8" id="confirmHours"></dd>
+
+                        <dt class="col-sm-4">Beschreibung</dt>
+                        <dd class="col-sm-8" id="confirmNote"></dd>
+                    </dl>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                    <button type="button" class="btn btn-primary" id="confirmSubmitBtn">Übergeben</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
 
         /*
           setupAutocomplete(inputId, hiddenId, resultId)
           - Binds an input listener on the visible text input.
-          - Performs a fetch to /api/members/search?q=... when at least 2 characters are entered.
+          - Performs a fetch to /api/members/search?q=... when at least 3 characters are entered.
           - Populates the provided UL with clickable LI items. Clicking an item sets the
             visible input to a readable label and the hidden input to the selected user ID.
           - Dispatches a 'change' event on the hidden input so other listeners (validation) run.
@@ -169,7 +203,7 @@
                 results.innerHTML = "";
                 hidden.value = "";
 
-                if (q.length < 2) return;
+                if (q.length < 3) return;
 
                 const response = await fetch("/api/members/search?q=" + encodeURIComponent(q));
                 const users = await response.json();
@@ -200,6 +234,9 @@
         const submitButton = document.getElementById("submitBtn");
         submitButton.disabled = true;
 
+        // Change submit button type to button (not submit) so we can intercept it
+        submitButton.type = "button";
+
         document.addEventListener('DOMContentLoaded', checkFields);
 
         /*
@@ -221,6 +258,30 @@
         dateOfService.addEventListener("input", checkFields);
 
         /*
+          showConfirmationModal()
+          - Collects form data and displays it in the confirmation modal
+        */
+        function showConfirmationModal() {
+            // Get current values to display in the modal
+            const userToName = document.getElementById("userToName").value;
+            const offerText = document.getElementById("offerId").options[document.getElementById("offerId").selectedIndex].text;
+            const serviceDate = document.getElementById("serviceDate").value;
+            const hours = document.getElementById("hoursSelect").value;
+            const noteText = document.getElementById("note").value;
+
+            // Display values in modal
+            document.getElementById("confirmUserTo").textContent = userToName;
+            document.getElementById("confirmOffer").textContent = offerText;
+            document.getElementById("confirmDate").textContent = serviceDate;
+            document.getElementById("confirmHours").textContent = hours + " Stunden";
+            document.getElementById("confirmNote").textContent = noteText || "-";
+
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('confirmModal'));
+            modal.show();
+        }
+
+        /*
           resetInputs()
           - Clears visible inputs and hidden ids, resets selects to defaults and disables submit.
           - Note: UL result containers must be cleared via innerHTML = "" because they are
@@ -238,6 +299,15 @@
 
             submitButton.disabled = true;
         }
+
+        // Show confirmation modal when submit button is clicked
+        submitButton.addEventListener("click", showConfirmationModal);
+
+        // Handle confirmation submit
+        document.getElementById("confirmSubmitBtn").addEventListener("click", function() {
+            // Submit the form programmatically
+            document.getElementById("timeTransferForm").submit();
+        });
 
     </script>
 

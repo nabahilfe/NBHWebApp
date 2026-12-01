@@ -73,19 +73,19 @@
     </table>
 
     <div class="modal fade" id="confirmDeleteLibraryModal" tabindex="-1" >
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="modal-header">
+                <div class="modal-header" style="background-color: #77DD77;">
                     <h5 class="modal-title">Wirklich loeschen?</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <p class="mb-2">ACHTUNG!<br/>Alle Dokumente und die Bibliothek werden endgültig gelöscht!</p>
-                    <p class="small text-muted mb-3" id="libraryToDeleteLabel"></p>
+                    <p class="mb-2"><strong>Achtung!</strong><br/>Alle Dokumente und die Bibliothek werden endgültig gelöscht!</p>
+                    <p class="small text-muted mb-2" id="libraryToDeleteLabel"></p>
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" value="" id="confirmDeleteLibraryCheckbox">
                         <label class="form-check-label" for="confirmDeleteLibraryCheckbox">
-                            Löschen bestaetigen
+                            Löschen bestätigen
                         </label>
                     </div>
                     <input type="hidden" id="libraryIdToDelete">

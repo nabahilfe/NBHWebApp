@@ -38,9 +38,9 @@
 
     <!-- Modal help dialog -->
     <div class="modal fade" id="helpModal" tabindex="-1">
-      <div class="modal-dialog">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
         <div class="modal-content">
-          <div class="modal-header">
+          <div class="modal-header" style="background-color: #77DD77;">
             <h5 class="modal-title fs-5">Rollen und Berechtigungen</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
@@ -121,13 +121,13 @@
 
     <!-- Modal confirm delete dialog -->
     <div class="modal fade" id="confirmDeleteModal" tabindex="-1">
-      <div class="modal-dialog">
+      <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-          <div class="modal-header">
-            <h1 class="modal-title fs-5" id="confirmDeleteModalLabel">Daten löschen?</h1>
+          <div class="modal-header" style="background-color: #77DD77;">
+            <h1 class="modal-title fs-5" id="confirmDeleteModalLabel">Rolle löschen?</h1>
           </div>
           <div class="modal-body">
-            Die Daten werden endgültig gelöscht und können nicht wieder hergestellt werden.
+            Die Rolle und ihre Berechtigungen wird endgültig gelöscht und kann nicht wieder hergestellt werden!
             <input type="hidden" id="data-item-id-to-delet">
           </div>
           <div class="modal-footer">
