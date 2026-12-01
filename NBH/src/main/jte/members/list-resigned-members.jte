@@ -123,17 +123,19 @@
 
     <!-- Modal confirm delete dialog -->
     <div class="modal fade" id="confirmModal" tabindex="-1">
-      <div class="modal-dialog">
+      <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-          <div class="modal-header">
+          <div class="modal-header" style="background-color: #77DD77;">
             <h1 class="modal-title fs-5" id="confirmModalLabel">Daten wirklich löschen?</h1>
           </div>
           <div class="modal-body">
-            Die Daten werden komplett anonymisiert und können nicht wieder hergestellt werden. Noch vorhandene Zeitschecks werden auf das Sozialkonto übertragen.
-            Bitte bestätige, dass du den Datensatz wirklich löschen möchtest.
+            <p><strong>Die Mitglieder-Daten werden komplett anonymisiert und können nicht wieder hergestellt werden!</strong></p>
+            <p>Noch vorhandene Zeitschecks werden auf das Sozialkonto übertragen.
+            Bitte bestätige, dass du den Datensatz wirklich löschen möchtest.</p> 
             <input type="hidden" id="data-item-id-to-delet">
           </div>
           <div class="modal-footer">
+
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
               Abbrechen
             </button>

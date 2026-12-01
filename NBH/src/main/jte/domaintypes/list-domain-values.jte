@@ -86,7 +86,7 @@
                                      aria-labelledby="confirmDeleteDomainValueModalLabel-${adv.getId()}" >
                                     <div class="modal-dialog modal-dialog-centered">
                                         <div class="modal-content">
-                                            <div class="modal-header">
+                                            <div class="modal-header" style="background-color: #77DD77;">
                                                 <h5 class="modal-title" id="confirmDeleteDomainValueModalLabel-${adv.getId()}">Gebühr löschen</h5>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
                                             </div>

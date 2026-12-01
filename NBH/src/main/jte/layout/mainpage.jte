@@ -372,7 +372,7 @@
         <!-- Release Notes Modal -->
         <div class="modal fade" id="releaseNotesModal" tabindex="-1" aria-labelledby="releaseNotesModalLabel" >
             <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-                <div class="modal-content border-success-subtle">
+                <div class="modal-content">
                     <div class="modal-header" style="background-color: #77DD77;">
                         <h5 class="modal-title fw-semibold" id="releaseNotesModalLabel">
                             <i class="bi bi-journal-text me-2"></i>Release Notes

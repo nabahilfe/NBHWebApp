@@ -126,9 +126,9 @@
 
     <!-- Modal confirm delete dialog -->
     <div class="modal fade" id="confirmModal" tabindex="-1">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="modal-header">
+                <div class="modal-header" style="background-color: #77DD77;">
                     <h1 class="modal-title fs-5" id="confirmModalLabel">Zeitscheck zuweisen?</h1>
                 </div>
                 <div class="modal-body">

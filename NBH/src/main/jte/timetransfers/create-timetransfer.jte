@@ -187,30 +187,30 @@
     <!-- Confirmation Modal -->
     <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-success-subtle">
+            <div class="modal-content">
                 <div class="modal-header" style="background-color: #77DD77;">
                     <h5 class="modal-title" id="confirmModalLabel">Zeitscheck verbuchen</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
                 </div>
                 <div class="modal-body">
                     <dl class="row">
-                        <dt class="col-sm-5">Zeitscheck von</dt>
-                        <dd class="col-sm-7" id="confirmUserFrom"></dd>
+                        <dt class="col-sm-4">Zeitscheck von</dt>
+                        <dd class="col-sm-8" id="confirmUserFrom"></dd>
 
-                        <dt class="col-sm-5">Kategorie</dt>
-                        <dd class="col-sm-7" id="confirmOffer"></dd>
+                        <dt class="col-sm-4">Kategorie</dt>
+                        <dd class="col-sm-8" id="confirmOffer"></dd>
 
-                        <dt class="col-sm-5">Datum</dt>
-                        <dd class="col-sm-7" id="confirmDate"></dd>
+                        <dt class="col-sm-4">Datum</dt>
+                        <dd class="col-sm-8" id="confirmDate"></dd>
 
-                        <dt class="col-sm-5">Stunden</dt>
-                        <dd class="col-sm-7" id="confirmHours"></dd>
+                        <dt class="col-sm-4">Stunden</dt>
+                        <dd class="col-sm-8" id="confirmHours"></dd>
 
-                        <dt class="col-sm-5">Beschreibung</dt>
-                        <dd class="col-sm-7" id="confirmNote"></dd>
+                        <dt class="col-sm-4">Beschreibung</dt>
+                        <dd class="col-sm-8" id="confirmNote"></dd>
 
-                        <dt class="col-sm-5">Zeitscheck an</dt>
-                        <dd class="col-sm-7" id="confirmUserTo"></dd>
+                        <dt class="col-sm-4">Zeitscheck an</dt>
+                        <dd class="col-sm-8" id="confirmUserTo"></dd>
                     </dl>
                 </div>
                 <div class="modal-footer">
@@ -318,7 +318,7 @@
             document.getElementById("confirmOffer").textContent = offerText;
             document.getElementById("confirmDate").textContent = serviceDate;
             document.getElementById("confirmHours").textContent = hours + " Stunden";
-            document.getElementById("confirmNote").textContent = noteText || "";
+            document.getElementById("confirmNote").textContent = noteText || "-";
 
             // Show modal
             const modal = new bootstrap.Modal(document.getElementById('confirmModal'));

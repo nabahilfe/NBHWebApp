@@ -146,9 +146,9 @@
 
             @if (!Boolean.TRUE.equals(readOnly))
                 <div class="modal fade" id="confirmDeleteImageModal" tabindex="-1" >
-                    <div class="modal-dialog">
+                    <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">
-                            <div class="modal-header">
+                            <div class="modal-header" style="background-color: #77DD77;">
                                 <h5 class="modal-title">Bild wirklich löschen?</h5>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
@@ -165,9 +165,9 @@
                 </div>
 
                 <div class="modal fade" id="editImageDescriptionModal" tabindex="-1" >
-                    <div class="modal-dialog">
+                    <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">
-                            <div class="modal-header">
+                            <div class="modal-header" style="background-color: #77DD77;">
                                 <h5 class="modal-title">Bildbeschreibung bearbeiten</h5>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
@@ -201,7 +201,7 @@
 
             <div class="modal fade" id="galleryLightboxModal" tabindex="-1" >
                 <div class="modal-dialog modal-dialog-centered modal-xl gallery-lightbox-dialog">
-                    <div class="modal-content border-0 bg-transparent shadow-none">
+                    <div class="modal-content">
                         <div class="modal-body p-0 position-relative">
 
                             <div id="galleryLightboxCarousel" class="carousel slide" data-bs-ride="false" data-bs-interval="false">
