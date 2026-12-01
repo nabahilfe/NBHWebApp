@@ -1,4 +1,4 @@
-.*** WICHTIG WICHTIG WICHTIG
+*** WICHTIG WICHTIG WICHTIG
 *** Im file application.yaml unbedingt die development settings deaktivieren und die deployment settings aktivieren! Für development dann wieder umkehren!
 
 gg:
