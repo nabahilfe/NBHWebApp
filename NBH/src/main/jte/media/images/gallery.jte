@@ -165,9 +165,9 @@
                 </div>
 
                 <div class="modal fade" id="editImageDescriptionModal" tabindex="-1" >
-                    <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-dialog">
                         <div class="modal-content">
-                            <div class="modal-header" style="background-color: #77DD77;">
+                            <div class="modal-header">
                                 <h5 class="modal-title">Bildbeschreibung bearbeiten</h5>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
@@ -201,7 +201,7 @@
 
             <div class="modal fade" id="galleryLightboxModal" tabindex="-1" >
                 <div class="modal-dialog modal-dialog-centered modal-xl gallery-lightbox-dialog">
-                    <div class="modal-content">
+                    <div class="modal-content border-0 bg-transparent shadow-none">
                         <div class="modal-body p-0 position-relative">
 
                             <div id="galleryLightboxCarousel" class="carousel slide" data-bs-ride="false" data-bs-interval="false">
@@ -294,7 +294,7 @@
                     border-radius: 0.4rem;
                     overflow: hidden;
                 }
-
+                
                 #galleryLightboxModal .gallery-lightbox-image {
                     max-width: 100%;
                     max-height: 88vh;
