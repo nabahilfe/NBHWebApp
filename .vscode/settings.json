@@ -1,15 +1,16 @@
 {
   "files.readonlyInclude": {
     "**/generated-sources/**": true
-  }
-,
+  },
   "search.exclude": {
     "**/generated-sources": true
-  }
-,
+  },
   "dotfileToggle.hideDotfiles": true,
   "java.debug.settings.onBuildFailureProceed": true,
   "java.configuration.updateBuildConfiguration": "interactive",
-  "java.settings.url": "${workspaceFolder}/.vscode/settings.prefs"
-
+  "java.settings.url": "${workspaceFolder}/.vscode/settings.prefs",
+  "files.exclude": {
+    "**/.*": true
+  },
+  "java.compile.nullAnalysis.mode": "disabled"
 }
