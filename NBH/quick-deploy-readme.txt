@@ -17,7 +17,7 @@ gg:
 
 
 ** Lokal bauen und testen
-- open terminal at NBH directory and run following command, then test localhost:8080 in browser
+- open terminal at NBH directory and run following command
 
 ./mvnw clean verify
 
@@ -26,7 +26,7 @@ gg:
 
 java -jar target/nbh-X.Y.Z.jar
 
-Start testing....
+Start testing at localhost:8080 in browser....
 
 
 ** Build Docker File
