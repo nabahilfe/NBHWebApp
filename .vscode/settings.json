@@ -11,5 +11,6 @@
   "java.settings.url": "${workspaceFolder}/.vscode/settings.prefs",
   "files.exclude": {
     "**/.*": true
-  }
+  },
+  "java.compile.nullAnalysis.mode": "disabled"
 }
