@@ -100,33 +100,35 @@
                             <span class="bi bi-geo-alt-fill" style="visibility:hidden;"></span>
                             &nbsp;
 
-                        <!-- show address only if opted in or for admins or executive members -->
-                        @elseif(member.getLatitude() != null && member.getLongitude() != null && ((ctxt != null && ctxt.isAdminOrExecutive()) || showAddress))
-                            <span class="bi bi-geo-alt-fill text-success" title="Adresse validiert"></span>
-                            <a href="#"
-                                onclick="openMap(${member.getLatitude()}, ${member.getLongitude()}, encodeURIComponent('${member.getAddress()}')); return false;"
-                                class="text-decoration-none"
-                                title="Navigation starten">
-                                ${member.getAddress()}
-                            </a>
-                        @elseif((ctxt != null && ctxt.isAdminOrExecutive()) | showAddress)
-                            <span class="bi bi-geo-alt-fill text-danger" title="Adresse nicht validiert"></span>
-                            <a href="https://www.google.com/maps/search/?api=1&query=${member.getAddress().replace(" ", "+")}" target="_blank"
-                                    rel="noopener noreferrer" class="text-decoration-none" title="In Google Maps öffnen"> ${member.getAddress()}
-                            </a>
+                        <!-- show address only if opted in or for admins or board members -->
+                        @elseif((ctxt != null && ctxt.isAdminOrBoardMember()) || showAddress)
+                            @if(member.getLatitude() != null && member.getLongitude() != null)
+                                <span class="bi bi-geo-alt-fill text-success" title="Adresse validiert"></span>
+                                <a href="#"
+                                    onclick="openMap(${member.getLatitude()}, ${member.getLongitude()}, encodeURIComponent('${member.getAddress()}')); return false;"
+                                    class="text-decoration-none"
+                                    title="Navigation starten">
+                                    ${member.getAddress()}
+                                </a>
+                            @else
+                                <span class="bi bi-geo-alt-fill text-danger" title="Adresse nicht validiert"></span>
+                                <a href="https://www.google.com/maps/search/?api=1&query=${member.getAddress().replace(" ", "+")}" target="_blank"
+                                        rel="noopener noreferrer" class="text-decoration-none" title="In Google Maps öffnen"> ${member.getAddress()}
+                                </a>
+                            @endif
                         @endif
                     </td>
 
                     <td>${member.getRole() != null ? member.getRole().getRoleName() : ""}</td>
 
                     <td>
-                        @if(member.getEmail() != null && !member.getEmail().isBlank() && ((ctxt != null && ctxt.isAdminOrExecutive()) || showEmail))
+                        @if(member.getEmail() != null && !member.getEmail().isBlank() && ((ctxt != null && ctxt.isAdminOrBoardMember()) || showEmail))
                             <a href="mailto:${member.getEmail()}" class="text-decoration-none">${member.getEmail()}</a>
                         @endif
                     </td>
 
                     <td>
-                        @if(member.getPhoneNumber() != null && !member.getPhoneNumber().isBlank() && ((ctxt != null && ctxt.isAdminOrExecutive()) || showPhoneNumber))
+                        @if(member.getPhoneNumber() != null && !member.getPhoneNumber().isBlank() && ((ctxt != null && ctxt.isAdminOrBoardMember()) || showPhoneNumber))
                             <a href="tel:${member.getPhoneNumber().replace(" ", "")}" class="text-decoration-none"> ${member.getPhoneNumber()}
                             </a>
                         @endif
@@ -180,7 +182,7 @@
 
     @endif
 
-    @if (ctxt != null && ctxt.isAdminOrExecutive())
+    @if (ctxt != null && ctxt.isAdminOrBoardMember())
         <!-- add button to creeate new member -->
         <form action="/members/new" method="get">
             <button type="submit" class="btn btn-outline-primary bi-plus-circle"> Mitglied hinzufügen</button>

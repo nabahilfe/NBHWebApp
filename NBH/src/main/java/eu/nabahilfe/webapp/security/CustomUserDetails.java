@@ -95,6 +95,10 @@ public class CustomUserDetails implements UserDetails {
         return getAuthorities().contains(new SimpleGrantedAuthority("ROLE_EXECUTIVE_MEMBER"));
     }
 
+    public boolean isBoardMember() {
+        return getAuthorities().contains(new SimpleGrantedAuthority("ROLE_BOARD_MEMBER"));
+    }
+
     public boolean isTreasurer() {
         return getAuthorities().contains(new SimpleGrantedAuthority("ROLE_TREASURER"));
     }
