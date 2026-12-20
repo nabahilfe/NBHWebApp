@@ -11,6 +11,7 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.time.Year;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -138,6 +139,7 @@ public class MemberController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'TIME_KEEPER', 'AUDITOR', 'TREASURER', 'EXECUTIVE_MEMBER')")
     @GetMapping("/unaccounted-mbshipfees")
+    @SuppressWarnings("unused")
     String listUnaccountedMembershipFees(final Model model) {
         log.debug("Listing unaccounted MembershipFees");
         model.addAttribute("membershipFees", membershipFeeRepository.findByAccountedByIsNullAndDoNotChargeFalse());
@@ -148,6 +150,7 @@ public class MemberController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER')")
     @GetMapping("/open-membership-fees")
+    @SuppressWarnings("unused")
     String listOpenMembershipFees(final Model model, @RequestParam(required = false) Year year) {
 
         // year = (year != null) ? year : Year.now();
@@ -198,6 +201,9 @@ public class MemberController {
         boolean isAdmin = authentication.getAuthorities().stream()
                 .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
 
+        boolean isBoardMember = authentication.getAuthorities().stream()
+                .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_BOARD_MEMBER"));
+
         String searchTerm = (model.getAttribute("searchTerm") != null
                 ? model.getAttribute("searchTerm").toString().trim()
                 : "");
@@ -236,7 +242,7 @@ public class MemberController {
                 }
             }
 
-            if (isAdmin && searchTerm.equals("***")) {
+            if ((isAdmin || isBoardMember) && searchTerm.equals("***")) {
                 memberPage = memberRepository.findAllActive(pageRequest);
             } else {
                 memberPage = memberRepository.findAllActiveByLastNameContainingIgnoreCaseOrFirstNameContainingIgnoreCaseOrMemberNmbr(
@@ -304,6 +310,7 @@ public class MemberController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER', 'BOARD_MEMBER')")
     @GetMapping("/statistics")
+    @SuppressWarnings("unused")
     String memberStatistics(final Model model) {
         // Merge joined and resigned counts by year into a combined list
         List<Object[]> joined = memberRepository.findJoinedCountPerYear();
@@ -330,6 +337,7 @@ public class MemberController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER', 'BOARD_MEMBER')")
     @GetMapping("/registered")
+    @SuppressWarnings("unused")
     String listRegisteredMembers(final Model model) {
         log.debug("Listing registered Members (password set)");
         List<Member> registeredMembers = memberRepository.findRegisteredMembersExcludingSystemAccounts();
@@ -340,6 +348,7 @@ public class MemberController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER', 'BOARD_MEMBER')")
     @GetMapping("/birthdays")
+    @SuppressWarnings("unused")
     String listBirthdays(final Model model) {
         model.addAttribute("currentMonth", memberRepository.findBirthdaysByMonthOffset(0));
         model.addAttribute("nextMonth", memberRepository.findBirthdaysByMonthOffset(1));
@@ -367,6 +376,7 @@ public class MemberController {
 
     @PreAuthorize("hasRole('USER')")
     @GetMapping("/mydata/{id}")
+    @SuppressWarnings("unused")
     String myData(final Model model, @PathVariable Long id,
             @RequestParam(required = false) Integer year,
             jakarta.servlet.http.HttpSession session) {
@@ -420,6 +430,7 @@ public class MemberController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER')")
     @GetMapping("/new")
+    @SuppressWarnings("unused")
     String newMember(final Model model) {
         log.debug("Creating new Member");
         return "members/detail-member";
@@ -522,8 +533,8 @@ public class MemberController {
 
     private String validateOnlyOneSozialkonto(@Valid Member member) {
         if (member.isSozialkonto()
-                && memberRepository.findByFirstNameIgnoreCaseAndLastNameIgnoreCase(NbhConst.SOZIALKONTO_FIRST_NAME,
-                        NbhConst.SOZIALKONTO_LAST_NAME).size() > 0) {
+                && !memberRepository.findByFirstNameIgnoreCaseAndLastNameIgnoreCase(NbhConst.SOZIALKONTO_FIRST_NAME,
+                        NbhConst.SOZIALKONTO_LAST_NAME).isEmpty()) {
             return "Es gibt bereits ein Sozialkonto, es kann kein weiteres Sozialkonto angelegt werden!";
         }
 
@@ -532,8 +543,8 @@ public class MemberController {
 
     private String validateOnlyOneSysAdmin(@Valid Member member) {
         if (member.isSystemAdmin()
-                && memberRepository.findByFirstNameIgnoreCaseAndLastNameIgnoreCase(NbhConst.ADMIN_ACCOUNT_FIRST_NAME,
-                        NbhConst.ADMIN_ACCOUNT_LAST_NAME).size() > 0) {
+                && !memberRepository.findByFirstNameIgnoreCaseAndLastNameIgnoreCase(NbhConst.ADMIN_ACCOUNT_FIRST_NAME,
+                        NbhConst.ADMIN_ACCOUNT_LAST_NAME).isEmpty()) {
             return "Es gibt bereits einen System-Administrator, es kann kein weiterer System-Administrator angelegt werden!";
         }
 
@@ -564,6 +575,7 @@ public class MemberController {
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER')")
     @Transactional(rollbackOn = Exception.class)
     @PostMapping("/create-fees-batch")
+    @SuppressWarnings("unused")
     String createFeesBatch(@RequestParam(required = false) List<Long> memberIds,
             @RequestParam(required = false) List<Boolean> doNotChargeFlags,
             RedirectAttributes redirectAttributes) {
@@ -631,6 +643,7 @@ public class MemberController {
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER')")
     @Transactional(rollbackOn = Exception.class)
     @PostMapping("/delete/{id}")
+    @SuppressWarnings("unused")
     String deletMember(Model model, @PathVariable Long id, RedirectAttributes redirectAttributes) {
         Optional<Member> member = memberRepository.findById(id);
         if (member.isPresent() && isSystemAdmin(member.get())) {
@@ -646,7 +659,7 @@ public class MemberController {
         }
 
         Member m = member.orElseThrow(() -> new IllegalArgumentException("Member not found with id: " + id));
-        Integer tcHours = m.getAccumulatedHours() != null ? m.getAccumulatedHours() : 0;
+        Integer tcHours = Objects.requireNonNullElse(m.getAccumulatedHours(), 0);
 
         String error = transferTimeChequesToSozialkonto(m);
         if (error != null) {
@@ -683,12 +696,11 @@ public class MemberController {
         // do not overwrite memberNmbr, joiningDate and resignationDate to preserve
         // historical data and referential integrity
         memberRepository.save(member);
-        return;
     }
 
     private String transferTimeChequesToSozialkonto(Member member) {
-        if (member.getAccumulatedHours() == null || member.getAccumulatedHours().intValue() <= 0) {
-            return null; // No time cheques to transfer
+        if (Objects.requireNonNullElse(member.getAccumulatedHours(), 0) <= 0) {
+            return null; // there are no time cheques to transfer
         }
 
         Member sozialkonto = memberRepository
