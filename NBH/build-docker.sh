@@ -14,6 +14,7 @@ echo "Baue ${IMAGE_NAME} Version ${VERSION}"
 echo "========================================"
 
 docker build \
+    --pull \
     --platform linux/amd64 \
     --build-arg APP_VERSION="${VERSION}" \
     -t "${IMAGE_NAME}:v${VERSION}" \

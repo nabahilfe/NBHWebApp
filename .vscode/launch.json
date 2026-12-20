@@ -1,6 +1,5 @@
 {
     "configurations": [
-        
         {
             "type": "java",
             "name": "Spring Boot-NbhApplication<nbh>",
@@ -8,6 +7,16 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "eu.nabahilfe.webapp.NbhApplication",
             "projectName": "nbh",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-NbhApplication<eu.nabahilfe-nbh>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "eu.nabahilfe.webapp.NbhApplication",
+            "projectName": "eu.nabahilfe-nbh",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
         }
