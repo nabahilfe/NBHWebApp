@@ -424,6 +424,32 @@ public class MemberController {
         return "members/view-member-data";
     }
 
+    @PreAuthorize("hasRole('USER')")
+    @Transactional(rollbackOn = Exception.class)
+    @PostMapping("/mydata/data-sharing")
+    String updateDataSharing(@RequestParam(defaultValue = "false") boolean showAddress,
+            @RequestParam(defaultValue = "false") boolean showEmail,
+            @RequestParam(defaultValue = "false") boolean showPhoneNumber,
+            RedirectAttributes redirectAttributes) {
+        Long currentId = securityUtils.getCurrentUserId();
+        if (currentId == null || !securityUtils.isAuthenticatedAndMatches(currentId)) {
+            return "redirect:/login";
+        }
+
+        Member member = memberRepository.findById(currentId)
+                .orElseThrow(() -> new IllegalArgumentException("Member not found with id: " + currentId));
+        if (member.isSystemMember()) {
+            return "redirect:/statuscode/403";
+        }
+
+        member.setShowAddress(showAddress);
+        member.setShowEmail(showEmail);
+        member.setShowPhoneNumber(showPhoneNumber);
+        memberRepository.save(member);
+        redirectAttributes.addFlashAttribute("successMessage", "Meine Datenfreigabe wurde gespeichert.");
+        return "redirect:/members/mydata/" + currentId;
+    }
+
     // --------------------
     // CREATE NEW, UPDATE
     // --------------------

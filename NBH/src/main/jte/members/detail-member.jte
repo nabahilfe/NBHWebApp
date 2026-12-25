@@ -256,7 +256,7 @@
                         <div class="card shadow h-100" style="background-color: #ECFEFF;">
                             <div class="card-body">
                                 <h5>Datenfreigabe</h5>
-                                <p>Folgende Daten werden für andere Mitglieder angezeigt:</p>
+                                <p>Wähle aus, welche Mitgliedsdaten für andere Vereinsmitglieder sichtbar sein sollen:</p>
 
                                 <div class="form-check form-check-inline">
                                     <input type="hidden" name="_showAddress" value="on"/>
@@ -276,6 +276,10 @@
                                            checked="${Boolean.TRUE.equals(member.getShowPhoneNumber())}">
                                     <label class="form-check-label" for="showPhoneNumber">Telefon</label>
                                 </div>
+                                <p class="text-muted small mt-3">
+                                    <strong>Wichtig</strong> - diese Angaben können auch vom Mitglied selbst geändert werden! 
+                                    Ändere nichts ohne Rücksprache oder Zustimmung des Mitglieds!
+                                </p>
                             </div>
                         </div>
                     </div>
