@@ -7,7 +7,7 @@
   },
   "dotfileToggle.hideDotfiles": true,
   "java.debug.settings.onBuildFailureProceed": true,
-  "java.configuration.updateBuildConfiguration": "interactive",
+  "java.configuration.updateBuildConfiguration": "automatic",
   "java.settings.url": "${workspaceFolder}/.vscode/settings.prefs",
   "files.exclude": {
     "**/.*": true

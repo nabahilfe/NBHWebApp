@@ -182,7 +182,7 @@
 
     @endif
 
-    @if (ctxt != null && ctxt.isAdminOrBoardMember())
+    @if (ctxt != null && ctxt.isAdminOrExecutive())
         <!-- add button to creeate new member -->
         <form action="/members/new" method="get">
             <button type="submit" class="btn btn-outline-primary bi-plus-circle"> Mitglied hinzufügen</button>
