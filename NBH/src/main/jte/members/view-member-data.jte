@@ -162,6 +162,7 @@
         </script>
     @endif
 
+    <br/>
     @template.components.display-statusmessage(successMessage, errorMessage)
 
     <hr/>
