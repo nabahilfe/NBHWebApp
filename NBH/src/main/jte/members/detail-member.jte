@@ -252,6 +252,33 @@
                         </div>
                     </div>
 
+                    <div class="col-12 col-xl-6 offset-xl-6">
+                        <div class="card shadow h-100" style="background-color: #ECFEFF;">
+                            <div class="card-body">
+                                <h5>Datenfreigabe</h5>
+                                <p>Folgende Daten werden für andere Mitglieder angezeigt</p>
+
+                                <div class="form-check form-check-inline">
+                                    <input type="hidden" name="_showAddress" value="on"/>
+                                    <input class="form-check-input" type="checkbox" name="showAddress" id="showAddress"
+                                           checked="${Boolean.TRUE.equals(member.getShowAddress())}">
+                                    <label class="form-check-label" for="showAddress">Adresse</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input type="hidden" name="_showEmail" value="on"/>
+                                    <input class="form-check-input" type="checkbox" name="showEmail" id="showEmail"
+                                           checked="${Boolean.TRUE.equals(member.getShowEmail())}">
+                                    <label class="form-check-label" for="showEmail">E-Mail</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input type="hidden" name="_showPhoneNumber" value="on"/>
+                                    <input class="form-check-input" type="checkbox" name="showPhoneNumber" id="showPhoneNumber"
+                                           checked="${Boolean.TRUE.equals(member.getShowPhoneNumber())}">
+                                    <label class="form-check-label" for="showPhoneNumber">Telefon</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
 <!-- FIXME: only for Vorstand / Sysadmin - must show LocalDate!
