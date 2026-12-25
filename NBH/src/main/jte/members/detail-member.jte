@@ -256,7 +256,7 @@
                         <div class="card shadow h-100" style="background-color: #ECFEFF;">
                             <div class="card-body">
                                 <h5>Datenfreigabe</h5>
-                                <p>Folgende Daten werden für andere Mitglieder angezeigt</p>
+                                <p>Folgende Daten werden für andere Mitglieder angezeigt:</p>
 
                                 <div class="form-check form-check-inline">
                                     <input type="hidden" name="_showAddress" value="on"/>
