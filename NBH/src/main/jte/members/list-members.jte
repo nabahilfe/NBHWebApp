@@ -22,11 +22,6 @@
 @param String username = null
 @param Boolean isAuthenticated = false
 
-<!-- FIXME: must be deleted and replaced by member method where used -->
-@param Boolean showAddress = false
-@param Boolean showEmail = false
-@param Boolean showPhoneNumber = false
-
 @param eu.nabahilfe.webapp.security.CsrfHiddenInput csrfHiddenInput
 @param eu.nabahilfe.webapp.security.ViewContext ctxt
 @param GlobalModelAttributes globalModelAttributes
@@ -101,7 +96,7 @@
                             &nbsp;
 
                         <!-- show address only if opted in or for admins or board members -->
-                        @elseif((ctxt != null && ctxt.isAdminOrBoardMember()) || showAddress)
+                        @elseif((ctxt != null && ctxt.isAdminOrBoardMember()) || member.getShowAddress())
                             @if(member.getLatitude() != null && member.getLongitude() != null)
                                 <span class="bi bi-geo-alt-fill text-success" title="Adresse validiert"></span>
                                 <a href="#"
@@ -122,13 +117,13 @@
                     <td>${member.getRole() != null ? member.getRole().getRoleName() : ""}</td>
 
                     <td>
-                        @if(member.getEmail() != null && !member.getEmail().isBlank() && ((ctxt != null && ctxt.isAdminOrBoardMember()) || showEmail))
+                        @if(member.getEmail() != null && !member.getEmail().isBlank() && ((ctxt != null && ctxt.isAdminOrBoardMember()) || member.getShowEmail()))
                             <a href="mailto:${member.getEmail()}" class="text-decoration-none">${member.getEmail()}</a>
                         @endif
                     </td>
 
                     <td>
-                        @if(member.getPhoneNumber() != null && !member.getPhoneNumber().isBlank() && ((ctxt != null && ctxt.isAdminOrBoardMember()) || showPhoneNumber))
+                        @if(member.getPhoneNumber() != null && !member.getPhoneNumber().isBlank() && ((ctxt != null && ctxt.isAdminOrBoardMember()) || member.getShowPhoneNumber()))
                             <a href="tel:${member.getPhoneNumber().replace(" ", "")}" class="text-decoration-none"> ${member.getPhoneNumber()}
                             </a>
                         @endif

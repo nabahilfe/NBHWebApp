@@ -79,6 +79,17 @@ public class Member implements Serializable {
     @Size(max = 30)
     private String phoneNumber; // Telefonnummer des Mitglieds
 
+
+    @Column(nullable = false)
+    private Boolean showAddress;    // Adresse anzeigen?
+    
+    @Column(nullable = false)
+    private Boolean showEmail;    // E-Mail anzeigen?
+    
+    @Column(nullable = false)
+    private Boolean showPhoneNumber;    // Telefon-Nummer anzeigen?
+
+
     @Size(max = 250)
     private String password;
 
@@ -116,7 +127,8 @@ public class Member implements Serializable {
      * sorting only.
      */
     @Formula("CASE WHEN latitude IS NOT NULL AND longitude IS NOT NULL THEN 1 ELSE 0 END")
-    private Integer isGeoValidated;
+    @SuppressWarnings("unused")
+    private Integer isGeoValidated; // 1 if address is geo-validated (lat + lon both set), 0 otherwise. Used for sorting and display purposes.
 
     @Column(nullable = false)
     private Boolean directDebitAuthorization; // Wenn Einziehungsauftrag vorhanden kann Mitglied sebständig Zeitschecks
@@ -222,6 +234,9 @@ public class Member implements Serializable {
         this.phoneNumber = phoneNumber;
     }
 
+
+    
+
     public String getPassword() {
         return password;
     }
@@ -257,6 +272,32 @@ public class Member implements Serializable {
     public String getNumber() {
         return number;
     }
+
+
+    public Boolean getShowAddress() {
+        return showAddress;
+    }
+
+    public void setShowAddress(Boolean showAddress) {
+        this.showAddress = showAddress;
+    }
+
+    public Boolean getShowEmail() {
+        return showEmail;
+    }
+
+    public void setShowEmail(Boolean showEmail) {
+        this.showEmail = showEmail;
+    }
+
+    public Boolean getShowPhoneNumber() {
+        return showPhoneNumber;
+    }
+
+    public void setShowPhoneNumber(Boolean showPhoneNumber) {
+        this.showPhoneNumber = showPhoneNumber;
+    }
+
 
     public String getFullNumber() {
         String fullNumber = number;
@@ -378,7 +419,7 @@ public class Member implements Serializable {
     }
 
     public boolean isImportedMember() {
-        return isImportedMember != null && isImportedMember.booleanValue();
+        return isImportedMember != null && isImportedMember;
     }
 
     public void setIsImportedMember(Boolean isImportedMember) {
@@ -402,7 +443,7 @@ public class Member implements Serializable {
     }
 
     public boolean isSystemAccount() {
-        return isSystemAccount != null && isSystemAccount.booleanValue();
+        return isSystemAccount != null && isSystemAccount;
     }
 
     public void setIsSystemAccount(Boolean isSystemAccount) {
@@ -457,11 +498,8 @@ public class Member implements Serializable {
     // default system admin that may not be modified or deleted, is identified by
     // firstName and lastName and role.isAdmin = true
     public boolean isSystemAdmin() {
-        if (isSystemAccount() && NbhConst.ADMIN_ACCOUNT_FIRST_NAME.equalsIgnoreCase(firstName)
-                && NbhConst.ADMIN_ACCOUNT_LAST_NAME.equalsIgnoreCase(lastName)) {
-            return true;
-        }
-        return false;
+        return isSystemAccount() && NbhConst.ADMIN_ACCOUNT_FIRST_NAME.equalsIgnoreCase(firstName)
+                && NbhConst.ADMIN_ACCOUNT_LAST_NAME.equalsIgnoreCase(lastName);
     }
 
     public boolean isAdmin() {
@@ -469,11 +507,8 @@ public class Member implements Serializable {
     }
 
     public boolean isSozialkonto() {
-        if (isSystemAccount() && NbhConst.SOZIALKONTO_FIRST_NAME.equalsIgnoreCase(firstName)
-                && NbhConst.SOZIALKONTO_LAST_NAME.equalsIgnoreCase(lastName)) {
-            return true;
-        }
-        return false;
+        return isSystemAccount() && NbhConst.SOZIALKONTO_FIRST_NAME.equalsIgnoreCase(firstName)
+                && NbhConst.SOZIALKONTO_LAST_NAME.equalsIgnoreCase(lastName);
     }
 
     public boolean isSystemMember() {
@@ -531,5 +566,6 @@ public class Member implements Serializable {
                 + ", updatedById=" + (updatedBy == null ? "" : updatedBy.getId()) + ", version="
                 + version + "]";
     }
+
 
 }
