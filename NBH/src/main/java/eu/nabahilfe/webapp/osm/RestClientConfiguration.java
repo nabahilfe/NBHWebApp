@@ -9,6 +9,7 @@ import org.springframework.web.client.RestClient;
 public class RestClientConfiguration {
 
     @Bean
+    @SuppressWarnings("unused")
     RestClient nominatimRestClient() {
         return RestClient.builder()
                 .baseUrl("https://nominatim.openstreetmap.org")
