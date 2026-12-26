@@ -495,10 +495,10 @@ public class Member implements Serializable {
         return fullStreetAddress;
     }
 
-    // default system admin that may not be modified or deleted, is identified by
-    // firstName and lastName and role.isAdmin = true
     public boolean isSystemAdmin() {
-        return isSystemAccount() && NbhConst.ADMIN_ACCOUNT_FIRST_NAME.equalsIgnoreCase(firstName)
+        return isSystemAccount()
+                && (NbhConst.ADMIN_ACCOUNT_FIRST_NAME.equalsIgnoreCase(firstName)
+                        || NbhConst.ADMIN2_ACCOUNT_FIRST_NAME.equalsIgnoreCase(firstName))
                 && NbhConst.ADMIN_ACCOUNT_LAST_NAME.equalsIgnoreCase(lastName);
     }
 

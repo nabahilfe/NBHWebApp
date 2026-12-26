@@ -49,6 +49,7 @@ public class DefaultDataInitializer implements CommandLineRunner {
 
         log.info("Running DefaultDataInitializer to ensure default roles, admin member and offers exist");
         Member admin = null;
+        Member admin2 = null;
         try {
             // System Administrator member must exist, otherwise we cannot create the
             // default roles and offers
@@ -57,15 +58,20 @@ public class DefaultDataInitializer implements CommandLineRunner {
                             NbhConst.ADMIN_ACCOUNT_LAST_NAME)
                     .stream().findFirst().orElseThrow(() -> new IllegalStateException(
                             "System Administrator member not found, must be created manually with insert to database!"));
+            admin2 = memberRepository
+                    .findByFirstNameIgnoreCaseAndLastNameIgnoreCase(NbhConst.ADMIN2_ACCOUNT_FIRST_NAME,
+                            NbhConst.ADMIN_ACCOUNT_LAST_NAME)
+                    .stream().findFirst().orElseThrow(() -> new IllegalStateException(
+                            "System Administrator2 member not found, must be created manually with insert to database!"));
         } catch (Exception e) {
-            e.printStackTrace();
-            log.error("System Administrator member not found, must be created manually with insert to database!", e);
+            log.error("System Administrators admin and admin2 not found, must be created manually with insert to database!", e);
             throw new IllegalStateException(
-                    "Application startup failed, no System Administrator member found, initial Data not created!", e);
+                    "Application startup failed, no System Administrator members found, initial Data not created!", e);
         }
         try {
             Role adminRole = ensureAdminRoleExists(admin);
             addAdminRoleToAdmin(admin, adminRole);
+            addAdminRoleToAdmin(admin2, adminRole);
             ensureDefaultRolesExists(admin);
             ensureOffersExist(admin);
             ensureSozialkontoExists(admin);
@@ -81,8 +87,8 @@ public class DefaultDataInitializer implements CommandLineRunner {
             return;
         }
 
-        Offer offer = null;
-        Offer saved = null;
+        Offer offer;
+        Offer saved;
 
         // '100','Erfahrungsaustausch und Gespräche'
         offer = new Offer();
@@ -183,8 +189,8 @@ public class DefaultDataInitializer implements CommandLineRunner {
             return;
         }
 
-        Role role = null;
-        Role saved = null;
+        Role role;
+        Role saved;
 
         // Obfrau
         role = new Role();
