@@ -16,7 +16,7 @@ import eu.nabahilfe.webapp.system.NumberFormatter;
 @Component
 public class EmailComposer {
 
-        private static final String eMailFooter = "<p><small>Diese E-Mail wurde automatisch generiert, bitte nicht antworten!</small></p>";
+        private static final String EMAIL_FOOTER = "<p><small>Diese E-Mail wurde automatisch generiert, bitte nicht antworten!</small></p>";
 
         private final String baseUrl;
 
@@ -37,7 +37,7 @@ public class EmailComposer {
                                                 + "<a href=\"" + baseUrl
                                                 + "/timecheques/unaccounted\">Link zu den zu verbuchenden Zeitschecks</a>"
                                                 + "</p>"
-                                                + eMailFooter);
+                                                + EMAIL_FOOTER);
                 return details;
         }
 
@@ -54,7 +54,7 @@ public class EmailComposer {
                                                 + "<a href=\"" + baseUrl
                                                 + "/members/unaccounted-mbshipfees\">Link zu den zu verbuchenden Mitgliedsbeiträgen</a>"
                                                 + "</p>"
-                                                + eMailFooter);
+                                                + EMAIL_FOOTER);
                 return details;
         }
 
@@ -72,7 +72,7 @@ public class EmailComposer {
                                                 + "<a href=\"" + baseUrl
                                                 + "/accountings/misc-unaccounted\">Link zu den zu verbuchenden Einnahmen/Ausgaben</a>"
                                                 + "</p>"
-                                                + eMailFooter);
+                                                + EMAIL_FOOTER);
                 return details;
         }
 
@@ -86,7 +86,7 @@ public class EmailComposer {
                                                 + "<h3>&nbsp;&nbsp;&nbsp;" + code + "</h3>"
                                                 + "<p>Bitte gib diesen Code auf der Registrierungsseite ein, um deine Registrierung abzuschließen.</p>"
                                                 + "<p>Falls du diese E-Mail nicht angefordert hast, kannst du sie einfach ignorieren.</p>"
-                                                + eMailFooter);
+                                                + EMAIL_FOOTER);
                 return details;
         }
 
@@ -101,7 +101,7 @@ public class EmailComposer {
                 // TC was created
 
                 String subject = totalPrice == 0 ? "Zeitschecks erhalten" : "Zeitschecks gekauft";
-                String message = null;
+                String message;
 
                 if (totalPrice == 0)
                         message = "Du hast für deine neue Mitgliedschaft in der Nachbarschaftshilfe <strong>" + amount
@@ -125,7 +125,7 @@ public class EmailComposer {
                                 subject,
                                 "<p><strong>" + salutationRecipient + "</strong></p>"
                                                 + "<p>" + message + "</p>"
-                                                + eMailFooter);
+                                                + EMAIL_FOOTER);
                 return details;
         }
 
@@ -148,7 +148,7 @@ public class EmailComposer {
                                 subject,
                                 "<p><strong>" + salutationToMember + "</strong></p>"
                                                 + "<p>" + message + "</p>"
-                                                + eMailFooter);
+                                                + EMAIL_FOOTER);
                 return details;
         }
 
@@ -171,7 +171,7 @@ public class EmailComposer {
                                 subject,
                                 "<p><strong>" + salutationFromMember + "</strong></p>"
                                                 + "<p>" + message + "</p>"
-                                                + eMailFooter);
+                                                + EMAIL_FOOTER);
                 return details;
         }
 

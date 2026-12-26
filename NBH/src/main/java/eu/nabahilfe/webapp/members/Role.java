@@ -110,7 +110,7 @@ public class Role implements Serializable {
     }
 
     public Boolean getIsAdmin() {
-        return isAdmin == null ? false : isAdmin;
+        return isAdmin == null ? Boolean.FALSE : isAdmin;
     }
 
     public void setIsAdmin(Boolean isAdmin) {
@@ -158,7 +158,7 @@ public class Role implements Serializable {
     }
 
     public Boolean getIsMiscellaneous() {
-        return isMiscellaneous == null ? false : isMiscellaneous;
+        return isMiscellaneous == null ? Boolean.FALSE : isMiscellaneous;
     }
 
     public void setIsMiscellaneous(Boolean isMiscellaneous) {
@@ -166,7 +166,7 @@ public class Role implements Serializable {
     }
 
     public Boolean getIsTreasurer() {
-        return isTreasurer == null ? false : isTreasurer;
+        return isTreasurer == null ? Boolean.FALSE : isTreasurer;
     }
 
     public void setIsTreasurer(Boolean isTreasurer) {
@@ -174,7 +174,7 @@ public class Role implements Serializable {
     }
 
     public Boolean getIsSecretary() {
-        return isSecretary == null ? false : isSecretary;
+        return isSecretary == null ? Boolean.FALSE : isSecretary;
     }
 
     public void setIsSecretary(Boolean isSecretary) {

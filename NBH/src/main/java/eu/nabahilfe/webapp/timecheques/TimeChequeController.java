@@ -7,6 +7,7 @@ package eu.nabahilfe.webapp.timecheques;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Objects;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -343,7 +344,7 @@ public class TimeChequeController {
             return "Selbstkauf von Zeitschecks ist nur möglich wenn eine Lastschriftgenehmigung vorliegt.";
         }
 
-        int hours = member.getAccumulatedHours() == null ? 0 : member.getAccumulatedHours();
+        int hours = Objects.requireNonNullElse(member.getAccumulatedHours(), 0);
 
         // Business Rule: TimeCheques can only be selfe-purchased if Member has max 5 accumulated hours
         if (isSelfPurchase && hours > NbhConst.MIN_HOURS_FOR_TIME_CHEQUE_BUY) {

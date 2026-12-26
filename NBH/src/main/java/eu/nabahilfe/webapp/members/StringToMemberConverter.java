@@ -18,8 +18,6 @@ import org.springframework.stereotype.Component;
  * is a String id.
  */
 
-// TODO: check is this used anywhere?
-
 @Component
 public class StringToMemberConverter implements Converter<String, Member> {
 

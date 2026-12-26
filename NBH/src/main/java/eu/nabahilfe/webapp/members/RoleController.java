@@ -10,7 +10,6 @@ import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -59,6 +58,7 @@ public class RoleController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER', 'TREASURER', 'SECRETARY', 'TIME_KEEPER')")
     @GetMapping
+    @SuppressWarnings("unused")
     String listAllRoles(final Model model) {
         @SuppressWarnings("null")
         List<Role> roles = roleRepository.findAllBy(Sort.by(Role::getRoleName));
@@ -69,6 +69,7 @@ public class RoleController {
 
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/{id}")
+    @SuppressWarnings("unused")
     String editRole(final Model model, @PathVariable Long id, RedirectAttributes redirectAttributes) {
         Optional<Role> role = roleRepository.findById(id);
         if (role.isEmpty()) {
@@ -91,6 +92,7 @@ public class RoleController {
 
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/new")
+    @SuppressWarnings("unused")
     String newRole(final Model model) {
         log.debug("Creating new Role: {}", model.getAttribute("role"));
         return "roles/detail-role";
@@ -138,6 +140,7 @@ public class RoleController {
     @PostMapping("/delete/{id}")
     @Transactional(rollbackOn = Exception.class)
 
+    @SuppressWarnings("unused")
     String deleteRole(Model model, @PathVariable Long id, RedirectAttributes redirectAttributes,
             HttpServletRequest request) {
 
@@ -162,10 +165,10 @@ public class RoleController {
     // Other Functions
     // --------------------
 
-    // FIXME : Add actions to table header to enable sorting - see how it is done in
-    // list-members
+    // FIXME : Add actions to table header to enable sorting - see how it is done in list-members
     @PreAuthorize("hasAnyRole('ADMIN', 'EXECUTIVE_MEMBER', 'TREASURER', 'SECRETARY', 'TIME_KEEPER')")
     @GetMapping("/sort/{sortField}")
+    @SuppressWarnings("unused")
     String listAll(final Model model, @PathVariable String sortField) {
         List<Role> roles = roleRepository.findAllBy(Sort.by(sortField).descending());
         model.addAttribute("roles", roles);
