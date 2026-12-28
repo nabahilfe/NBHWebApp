@@ -1,4 +1,4 @@
-### Version 1.1.1
+### Version 1.2.0
 
-- Erweiterte Suche für Board Member
-- Hinzufügen von Mitgliedern nur für Executiv Member
+- Mitglieder können die Sichtbarkeit ihrer Daten (Adress, E-Mail, Telefon) selbst verwalten.
+- Zweites System Admin Konto wurde hinzugefügt.
