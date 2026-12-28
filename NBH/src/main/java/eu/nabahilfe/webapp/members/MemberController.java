@@ -427,6 +427,7 @@ public class MemberController {
     @PreAuthorize("hasRole('USER')")
     @Transactional(rollbackOn = Exception.class)
     @PostMapping("/mydata/data-sharing")
+    @SuppressWarnings("unused")
     String updateDataSharing(@RequestParam(defaultValue = "false") boolean showAddress,
             @RequestParam(defaultValue = "false") boolean showEmail,
             @RequestParam(defaultValue = "false") boolean showPhoneNumber,

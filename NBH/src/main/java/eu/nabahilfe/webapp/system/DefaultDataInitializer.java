@@ -395,7 +395,7 @@ public class DefaultDataInitializer implements CommandLineRunner {
         sozialkonto.setIsImportedMember(true);
         sozialkonto.setIsSystemAccount(true);
         sozialkonto.setAccumulatedHours(null);
-        sozialkonto.setMemberNmbr(2); // Assuming 1 is for the admin member, we set 2 for the sozialkonto
+        sozialkonto.setMemberNmbr(10); // 1 and 2 are already taken for sysadmin accounts, using 10 for the sozialkonto so we have some gap for future system accounts if needed
         sozialkonto.setCreatedBy(admin);
 
         memberRepository.save(sozialkonto);
