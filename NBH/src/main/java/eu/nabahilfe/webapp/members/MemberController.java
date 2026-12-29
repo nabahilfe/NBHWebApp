@@ -169,9 +169,9 @@ public class MemberController {
         // save current value of searchTerm
         model.addAttribute("searchTerm", searchTerm);
         log.debug("Searching Members by '{}'", searchTerm);
-        
+        searchTerm = searchTerm.trim();
         // Validate that the search term is at least 3 (non empty) characters long, set error msg if not
-        if (searchTerm == null || searchTerm.trim().length() < 3) {
+        if (searchTerm.length() < 3 && !searchTerm.equals("*")) {
             redirectAttributes.addFlashAttribute("errorMessage", "Es müssen mindestens 3 Buchstaben für die Mitgliedersuche eingegeben werden!");
         }
           
@@ -207,6 +207,11 @@ public class MemberController {
         String searchTerm = (model.getAttribute("searchTerm") != null
                 ? model.getAttribute("searchTerm").toString().trim()
                 : "");
+
+        // Convert '*' search term to '***' for admin/board member search
+        if (searchTerm.equals("*")) {
+            searchTerm = "***";
+        }
 
         Boolean resignedOnly = (model.getAttribute("resignedOnly") != null
                 && (Boolean) model.getAttribute("resignedOnly") ? Boolean.TRUE : Boolean.FALSE);
@@ -282,7 +287,7 @@ public class MemberController {
 
         if (member.isPresent() && isSystemAdmin(member.get())) {
             redirectAttributes.addFlashAttribute("errorMessage",
-                    "Das Mitglied 'System Administrator' kann nicht geändert werden.");
+                    "Konten von System Administratoren können nicht geändert werden.");
             return "redirect:/members";
         }
 
@@ -427,6 +432,7 @@ public class MemberController {
     @PreAuthorize("hasRole('USER')")
     @Transactional(rollbackOn = Exception.class)
     @PostMapping("/mydata/data-sharing")
+    @SuppressWarnings("unused")
     String updateDataSharing(@RequestParam(defaultValue = "false") boolean showAddress,
             @RequestParam(defaultValue = "false") boolean showEmail,
             @RequestParam(defaultValue = "false") boolean showPhoneNumber,
@@ -473,13 +479,12 @@ public class MemberController {
         // Protect System-Administrator member from being modified
         if (member.getId() != null && isSystemAdminById(member.getId())) {
             redirectAttributes.addFlashAttribute("errorMessage",
-                    "Das Mitglied 'System Administrator' kann nicht geändert werden.");
+                    "Konten von System Administratoren können nicht geändert werden.");
             return "redirect:/members";
         }
-        if (member.getEmail() != null && member.getEmail().toLowerCase().startsWith(NbhConst.ADMIN_EMAIL_PREFIX)) {
+        if (isReservedSystemAdminEmail(member.getEmail())) {
             redirectAttributes.addFlashAttribute("errorMessage",
-                    "Die E-Mail-Adresse '" + NbhConst.ADMIN_EMAIL_PREFIX
-                            + "' ist für den System-Administrator reserviert.");
+                    "Diese E-Mail-Adresse ist für System-Administratoren reserviert.");
             return "redirect:/members";
         }
 
@@ -547,7 +552,12 @@ public class MemberController {
         if (member.getNumber() != null) {
             member.setNumber(member.getNumber().trim());
         }
-        // TODO: add Stiege und Tür
+        if (member.getStair() != null) {
+            member.setStair(member.getStair().trim());
+        }
+        if (member.getDoor() != null) {
+            member.setDoor(member.getDoor().trim());
+        }
         if (member.getZip() != null) {
             member.setZip(member.getZip().trim());
         }
@@ -675,7 +685,7 @@ public class MemberController {
         if (member.isPresent() && isSystemAdmin(member.get())) {
             redirectAttributes.addFlashAttribute("resignedOnly", Boolean.TRUE);
             redirectAttributes.addFlashAttribute("errorMessage",
-                    "Das Mitglied 'System Administrator' kann nicht gelöscht werden.");
+                    "Konten von System Administratoren können nicht nicht gelöscht werden.");
             return "redirect:/members";
         }
         if (member.isPresent() && isSozialkonto(member.get())) {
@@ -800,9 +810,8 @@ public class MemberController {
         }
 
         // do not allow sysadmin in email
-        if (member.getEmail() != null && member.getEmail().toLowerCase().startsWith(NbhConst.ADMIN_EMAIL_PREFIX))
-            return "Die E-Mail-Adresse '" + NbhConst.ADMIN_EMAIL_PREFIX
-                    + "' ist für den System-Administrator reserviert und kann nicht verwendet werden!";
+        if (isReservedSystemAdminEmail(member.getEmail()))
+            return "Diese E-Mail-Adresse ist für System-Administratoren reserviert und kann nicht verwendet werden!";
 
         return null;
     }
@@ -812,9 +821,12 @@ public class MemberController {
     // ------------------
 
     private boolean isSystemAdmin(Member member) {
-        if (member.getEmail() == null)
-            return false;
-        return member.getEmail().toLowerCase().startsWith(NbhConst.ADMIN_EMAIL_PREFIX);
+        return member.isSystemAdmin() || isReservedSystemAdminEmail(member.getEmail());
+    }
+
+    private boolean isReservedSystemAdminEmail(String email) {
+        return email != null && (email.regionMatches(true, 0, NbhConst.ADMIN_EMAIL_PREFIX, 0, NbhConst.ADMIN_EMAIL_PREFIX.length())
+                || email.regionMatches(true, 0, NbhConst.ADMIN2_EMAIL_PREFIX, 0, NbhConst.ADMIN2_EMAIL_PREFIX.length()));
     }
 
     private boolean isSystemAdminById(Long id) {

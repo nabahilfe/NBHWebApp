@@ -34,10 +34,15 @@ public final class NbhConst {
     public static final String SOZIALKONTO_LAST_NAME = "Nachbarschaftshilfe";
 
     public static final String ADMIN_ROLE_NAME = "System-Administrator";
-    public static final String ADMIN_EMAIL_PREFIX = "sysadmin."; // this is follwoed by the tenant name, e.g.
-                                                                 // "sysadmin.ma" for tenant "ma"
+
+    public static final String ADMIN_EMAIL_PREFIX = "sysadmin."; // this is follwoed by the tenant name, e.g. "sysadmin.ma" for tenant "ma"
+    public static final String ADMIN2_EMAIL_PREFIX = "sysadmin2."; // this is follwoed by the tenant name, e.g.
+
     public static final String ADMIN_EMAIL_SUFFIX = "@nabahilfe.eu";
+
     public static final String ADMIN_ACCOUNT_FIRST_NAME = "Administrator";
+    public static final String ADMIN2_ACCOUNT_FIRST_NAME = "Administrator2";
+
     public static final String ADMIN_ACCOUNT_LAST_NAME = "System";
 
     // this names may not be longer than 80 characters, because they are used in the

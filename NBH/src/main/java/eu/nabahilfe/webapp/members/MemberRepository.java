@@ -54,7 +54,11 @@ public interface MemberRepository extends ListCrudRepository<Member, Long> {
     Optional<Member> findTopByOrderByMemberNmbrDesc();
 
     @EntityGraph(attributePaths = "role")
-    @Query("select m from Member m where m.birthdate is not null and MONTH(m.birthdate) = :month order by m.birthdate asc")
+    @Query("select m from Member m " +
+           "where m.birthdate is not null " +
+           "and MONTH(m.birthdate) = :month " +
+           "and (m.isSystemAccount = false OR m.isSystemAccount IS NULL) " +
+           "order by m.birthdate asc")
     List<Member> findByBirthMonth(@org.springframework.data.repository.query.Param("month") int month);
 
     default List<MemberBirthdayForm> findBirthdaysByMonthOffset(int monthOffset) {

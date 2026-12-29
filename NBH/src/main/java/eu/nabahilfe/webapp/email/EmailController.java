@@ -17,7 +17,7 @@ public class EmailController {
     private final EmailService emailService;
 
 
-    private String baseUrl;
+    private final String baseUrl;
 
     public EmailController(EmailService emailService, @Value("${APP_BASE_URL}") String baseUrl) {
         this.emailService = emailService;
