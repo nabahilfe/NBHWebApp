@@ -29,34 +29,36 @@
 @param Boolean fullDate = Boolean.FALSE
 
 
-<div class="card">
-    <div class="card-body">
-        <p class="card-text"><strong>${member.getName()} - Gekaufte Zeitschecks</strong></p>
+@if(timeCheques != null)
+    <div class="card">
+        <div class="card-body">
+            <p class="card-text"><strong>${member.getName()} - Gekaufte Zeitschecks</strong></p>
 
-        <table class="table table-hover table-sm" id="memberTable">
-            <thead>
-                <tr>
-                    <th scope="col">Datum</th>
-                    <th scope="col">Erstellt von</th>
-                    <th scope="col" class="text-end">h</th>
-                    <th scope="col" class="text-end">&euro;</th>
-                </tr>
-            </thead>
-            <tbody class="table-group-divider">
-                @for (TimeCheque tc : timeCheques)
+            <table class="table table-hover table-sm" id="memberTable">
+                <thead>
                     <tr>
-                        @if(Boolean.TRUE.equals(fullDate))
-                            <td scope="row">${dateDE(tc.getTransactionDate())}</td>
-                        @else
-                            <td scope="row">${dateMMMDD(tc.getTransactionDate())}</td>
-                        @endif
-                        <td scope="row">${tc.getCreatedBy().getName()}</td>
-                        <td scope="row" class="text-end">${tc.getHours()}</td>
-                        <td scope="row" class="text-end">${numberDE(tc.getAmount())}</td>
+                        <th scope="col">Datum</th>
+                        <th scope="col">Erstellt von</th>
+                        <th scope="col" class="text-end">h</th>
+                        <th scope="col" class="text-end">&euro;</th>
                     </tr>
-                @endfor
-            </tbody>
-        </table>
+                </thead>
+                <tbody class="table-group-divider">
+                    @for (TimeCheque tc : timeCheques)
+                        <tr>
+                            @if(Boolean.TRUE.equals(fullDate))
+                                <td scope="row">${dateDE(tc.getTransactionDate())}</td>
+                            @else
+                                <td scope="row">${dateMMMDD(tc.getTransactionDate())}</td>
+                            @endif
+                            <td scope="row">${tc.getCreatedBy().getName()}</td>
+                            <td scope="row" class="text-end">${tc.getHours()}</td>
+                            <td scope="row" class="text-end">${numberDE(tc.getAmount())}</td>
+                        </tr>
+                    @endfor
+                </tbody>
+            </table>
 
+        </div>
     </div>
-</div>
+@endif

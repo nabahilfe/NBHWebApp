@@ -41,14 +41,16 @@
                     </tr>
                 </thead>
                 <tbody class="table-group-divider">
-                    @for (TimeTransfer tt : transfersGiven)
-                        <tr>
-                            <td scope="row">${dateMMMDD(tt.getDateOfService())}</td>
-                            <td scope="row">${boldMemberNameIfSameId(member.getId(), tt.getToMember())}</td>
-                            <td scope="row">${tt.getOffer().getDescription()}@if(tt.getNote() != null && !tt.getNote().isEmpty())<div class="small text-muted">${tt.getNote()}</div>@endif</td>
-                            <td scope="row" class="text-end">${tt.getHours()}</td>
-                        </tr>
-                    @endfor
+                    @if(transfersGiven != null)
+                        @for (TimeTransfer tt : transfersGiven)
+                            <tr>
+                                <td scope="row">${dateMMMDD(tt.getDateOfService())}</td>
+                                <td scope="row">${boldMemberNameIfSameId(member.getId(), tt.getToMember())}</td>
+                                <td scope="row">${tt.getOffer().getDescription()}@if(tt.getNote() != null && !tt.getNote().isEmpty())<div class="small text-muted">${tt.getNote()}</div>@endif</td>
+                                <td scope="row" class="text-end">${tt.getHours()}</td>
+                            </tr>
+                        @endfor
+                    @endif
                 </tbody>
             </table>
         </div>
