@@ -169,9 +169,9 @@ public class MemberController {
         // save current value of searchTerm
         model.addAttribute("searchTerm", searchTerm);
         log.debug("Searching Members by '{}'", searchTerm);
-        
+        searchTerm = searchTerm.trim();
         // Validate that the search term is at least 3 (non empty) characters long, set error msg if not
-        if (searchTerm == null || searchTerm.trim().length() < 3) {
+        if (searchTerm.length() < 3 && !searchTerm.equals("*")) {
             redirectAttributes.addFlashAttribute("errorMessage", "Es müssen mindestens 3 Buchstaben für die Mitgliedersuche eingegeben werden!");
         }
           
@@ -207,6 +207,11 @@ public class MemberController {
         String searchTerm = (model.getAttribute("searchTerm") != null
                 ? model.getAttribute("searchTerm").toString().trim()
                 : "");
+
+        // Convert '*' search term to '***' for admin/board member search
+        if (searchTerm.equals("*")) {
+            searchTerm = "***";
+        }
 
         Boolean resignedOnly = (model.getAttribute("resignedOnly") != null
                 && (Boolean) model.getAttribute("resignedOnly") ? Boolean.TRUE : Boolean.FALSE);
@@ -547,7 +552,12 @@ public class MemberController {
         if (member.getNumber() != null) {
             member.setNumber(member.getNumber().trim());
         }
-        // TODO: add Stiege und Tür
+        if (member.getStair() != null) {
+            member.setStair(member.getStair().trim());
+        }
+        if (member.getDoor() != null) {
+            member.setDoor(member.getDoor().trim());
+        }
         if (member.getZip() != null) {
             member.setZip(member.getZip().trim());
         }
